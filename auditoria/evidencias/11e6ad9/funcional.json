@@ -1,0 +1,332 @@
+[
+ {
+  "area": "Carga",
+  "caso": "sin errores de JavaScript",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Carga",
+  "caso": "10 calculadoras en el menú",
+  "ok": true,
+  "detalle": "10"
+ },
+ {
+  "area": "Seguridad",
+  "caso": "CSP declarada",
+  "ok": true,
+  "detalle": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+ },
+ {
+  "area": "M01 Caudal",
+  "caso": "rectangular 60×40, 4 puntos",
+  "ok": true,
+  "detalle": "Área: 2,583 ft² · Promedio: 500,0 FPM · 1.291,7 CFM"
+ },
+ {
+  "area": "M01 Caudal",
+  "caso": "circular Ø30, 1 punto + consolidado",
+  "ok": true,
+  "detalle": "CAUDAL TOTAL · 2/2 salidas | 1.900,4 CFM | 3.228,7 m³/h"
+ },
+ {
+  "area": "M01 Caudal",
+  "caso": "porcentajes por salida 68,0 / 32,0 %",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M01 Caudal",
+  "caso": "botón Copiar informe habilitado al completar",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Flujo",
+  "caso": "copiar informe al portapapeles",
+  "ok": true,
+  "detalle": "HVAC Tools | Salida\tFPM\tCFM\tm³/h\t% | 1\t500,0\t1.291,7\t2.194,6\t68,"
+ },
+ {
+  "area": "M01 Caudal",
+  "caso": "opciones rectangulares 1/4/9/16/25",
+  "ok": true,
+  "detalle": "['1', '4', '9', '16', '25']"
+ },
+ {
+  "area": "M01 Caudal",
+  "caso": "rectangular 100×50, 25 puntos",
+  "ok": true,
+  "detalle": "ref 2798.62"
+ },
+ {
+  "area": "M01 Caudal",
+  "caso": "25 puntos dibujados en el esquema",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M01 Caudal",
+  "caso": "lectura negativa invalida el cálculo",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M02 Velocidad",
+  "caso": "1000 CFM en 30×30 cm",
+  "ok": true,
+  "detalle": "Área | 0,97 ft² | Velocidad media | 1.032,26 FPM | Velocidad media | 5,24 m/s"
+ },
+ {
+  "area": "M02 Velocidad",
+  "caso": "dimensión cero rechazada",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M03 Ductos",
+  "caso": "rectangular r = 2: 60,96 × 30,48; De 46,43",
+  "ok": true,
+  "detalle": "Área requerida | 1.858,06 cm² | Ancho | 60,96 cm | Alto | 30,48 cm | Diámetro circular de igual área | 48,64 cm | Diámetro equivalente por fricción (Huebscher) | 46,43 cm"
+ },
+ {
+  "area": "M03 Ductos",
+  "caso": "aviso de relación de aspecto > 4:1",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M03 Ductos",
+  "caso": "circular D = 48,64",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M04 Balance",
+  "caso": "E 1000 / I 900",
+  "ok": true,
+  "detalle": "Balance neto | -100,00 CFM | Inyección / extracción | 90,00 % | Déficit de inyección"
+ },
+ {
+  "area": "M05 Poleas",
+  "caso": "1750 RPM, 10/20 cm, objetivo 1000",
+  "ok": true,
+  "detalle": "Velocidad del ventilador | 875,00 RPM | Polea motriz requerida (conducida fija) | 11,43 cm | Polea conducida requerida (motriz fija) | 17,50 cm"
+ },
+ {
+  "area": "M06 Presión",
+  "caso": "ρ manual 1,2: T12 = 57,71 Pa",
+  "ok": true,
+  "detalle": "57.71"
+ },
+ {
+  "area": "M06 Presión",
+  "caso": "ρ automática a 2600 m: 0,876 kg/m³ y 42,65 Pa",
+  "ok": true,
+  "detalle": "0.876 / 42.65"
+ },
+ {
+  "area": "M06 Presión",
+  "caso": "codos no enteros rechazados",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M06 Presión",
+  "caso": "Re < 4000 fuera de alcance",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M07 Afinidad",
+  "caso": "Q, P, W a 1,2× RPM",
+  "ok": true,
+  "detalle": "Caudal · actual 2.000,00 CFM | 2.400,00 CFM | Variación: 20,00 % | Presión · actual 250,00 Pa | 360,00 Pa | Variación: 4"
+ },
+ {
+  "area": "M07 Afinidad",
+  "caso": "aviso de RPM sobre el límite",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M08 Renovaciones",
+  "caso": "240 m³, 1000 CFM, objetivo 10 ACH",
+  "ok": true,
+  "detalle": "Volumen interior | 240,00 m³ | Caudal exterior | 1.699,01 m³/h | Renovaciones actuales | 7,08 ACH | Tiempo nominal de re"
+ },
+ {
+  "area": "M09 Carga térmica",
+  "caso": "valores iniciales por ocupante 80/80 · 73/73 · 110/183 W",
+  "ok": true,
+  "detalle": "{'ps': '80', 'pl': '80', 'ss': '73', 'sl': '73', 'ks': '110', 'klp': '183'}"
+ },
+ {
+  "area": "M09 Carga térmica",
+  "caso": "caso T19 a nivel del mar",
+  "ok": true,
+  "detalle": "ref 36.06 kW"
+ },
+ {
+  "area": "M09 Carga térmica",
+  "caso": "caso T19 a 2600 m",
+  "ok": true,
+  "detalle": "app 32.56 / ref 32.56 kW"
+ },
+ {
+  "area": "M09 Carga térmica",
+  "caso": "+4 servicio y +3 cocina",
+  "ok": true,
+  "detalle": "ref 34.17 kW"
+ },
+ {
+  "area": "M09 Carga térmica",
+  "caso": "personal no entero rechazado",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "M10 Energía",
+  "caso": "kWh/año, ahorro, COP, EER y retorno",
+  "ok": true,
+  "detalle": "ación de inversión | 6,94 meses | Indicadores técnicos de aire acondicionado | COP: eficiencia frigorífica (no moneda) | 4,69 W/W | EER propuesto | 16,00 BTU/Wh"
+ },
+ {
+  "area": "M10 Energía",
+  "caso": "horas > 24 rechazadas",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Flujo",
+  "caso": "guardar registro Antes",
+  "ok": true,
+  "detalle": "Registro guardado localmente."
+ },
+ {
+  "area": "Flujo",
+  "caso": "historial con 2 registros",
+  "ok": true,
+  "detalle": "2"
+ },
+ {
+  "area": "Flujo",
+  "caso": "comparación Antes/Después",
+  "ok": true,
+  "detalle": "Antes: 1.900,4 CFM | Después: 1.976,4 CFM | Diferencia: 76,1 CFM | Variación: 4,0 %. Verifique condiciones equivalentes."
+ },
+ {
+  "area": "Flujo",
+  "caso": "exportar historial JSON (con CSP activa)",
+  "ok": true,
+  "detalle": "HVAC_historial.json"
+ },
+ {
+  "area": "Flujo",
+  "caso": "reiniciar limpia el caudal",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Flujo",
+  "caso": "abrir registro restaura medición y metadatos",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Flujo",
+  "caso": "importar historial en otro navegador",
+  "ok": true,
+  "detalle": "Importados: 2. Duplicados omitidos: 0. Guardado local."
+ },
+ {
+  "area": "Flujo",
+  "caso": "reimportar omite duplicados",
+  "ok": true,
+  "detalle": "Importados: 0. Duplicados omitidos: 2. Guardado local."
+ },
+ {
+  "area": "Flujo",
+  "caso": "transferir caudal a Renovaciones",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Flujo",
+  "caso": "diagnóstico: caudal importado y evaluado",
+  "ok": true,
+  "detalle": "Extracción: Dentro de tolerancia · Desviación: -4,98 %"
+ },
+ {
+  "area": "Flujo",
+  "caso": "diagnóstico: corriente sobre el límite",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Impresión",
+  "caso": "menú, accesos e historial ocultos al imprimir",
+  "ok": true,
+  "detalle": "['none', 'none', 'none']"
+ },
+ {
+  "area": "Impresión",
+  "caso": "genera PDF",
+  "ok": true,
+  "detalle": "92 kB"
+ },
+ {
+  "area": "Seguridad",
+  "caso": "fetch externo bloqueado (connect-src none)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Seguridad",
+  "caso": "imagen externa bloqueada (img-src)",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Seguridad",
+  "caso": "eval/new Function bloqueado",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Seguridad",
+  "caso": "violaciones CSP registradas por el navegador",
+  "ok": true,
+  "detalle": "4 avisos"
+ },
+ {
+  "area": "Seguridad",
+  "caso": "ninguna petición de red completada durante toda la prueba",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Seguridad",
+  "caso": "peticiones externas abortadas por el navegador",
+  "ok": true,
+  "detalle": "https://example.com/x.png → csp; https://example.com/x.js → csp"
+ },
+ {
+  "area": "Carga",
+  "caso": "sin errores de JavaScript al final de la prueba",
+  "ok": true,
+  "detalle": ""
+ },
+ {
+  "area": "Móvil",
+  "caso": "sin desbordamiento horizontal en los 10 módulos (375 px)",
+  "ok": true,
+  "detalle": "desbordan: []"
+ },
+ {
+  "area": "Móvil",
+  "caso": "[H-14 abierto] calculadoras a menos de 2 pantallas del inicio",
+  "ok": true,
+  "detalle": "menú a 129 px"
+ }
+]

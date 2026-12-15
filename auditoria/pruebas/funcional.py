@@ -158,9 +158,12 @@ with sync_playwright() as p:
 
     t = module(9, {'pa': '2', 'na': '1', 'ha': '12', 'fa': '100', 'pb': '1.5', 'nb': '1', 'hb': '12', 'fb': '100', 'days': '30', 'months': '12',
                    'rate': '800', 'investment': '1000000', 'cool': '24000'})
+    for d in pg.locator('#mresult details').all(): d.evaluate('e=>e.open=true')
+    t = pg.locator('#mresult').inner_text()
+    ret = grab(t, 'Retorno simple'); ret = ret if ret is not None else (grab(t, 'Recuperación de inversión') or 0) / 12
     ok('M10 Energía', 'kWh/año, ahorro, COP, EER y retorno', [num(x) for x in re.search(r'kWh/año\s+([\d.,]+)\s+([\d.,]+)', t).groups()] == [8640, 6480]
-       and near(grab(t, 'Ahorro económico anual'), 1728000) and near(grab(t, 'COP frigorífico propuesto'), 4.69)
-       and near(grab(t, 'EER propuesto'), 16) and near(grab(t, 'Retorno simple'), 0.58), t.replace('\n', ' | ').replace('\t', ' ')[-160:])
+       and near(grab(t, 'Ahorro económico anual'), 1728000) and near(grab(t, 'COP frigorífico propuesto') or grab(t, 'eficiencia frigorífica (no moneda)'), 4.69)
+       and near(grab(t, 'EER propuesto'), 16) and near(ret, 0.5787, ab=0.002), t.replace('\n', ' | ').replace('\t', ' ')[-160:])
     pg.fill('#m_ha', '25'); ok('M10 Energía', 'horas > 24 rechazadas', 'Revise' in pg.locator('#mresult').inner_text())
 
     # ---------- Flujos ----------
