@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 path=sys.argv[1]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    pg=b.new_page(locale='es-CO')
+    pg=b.new_page(locale='es-CO',bypass_csp=True)  # la CSP se prueba aparte en funcional.py
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('dialog',lambda d:d.accept())
     pg.goto('file://'+path)
     res=pg.evaluate(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'browser_tests.js')).read())
