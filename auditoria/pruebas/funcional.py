@@ -57,7 +57,8 @@ with sync_playwright() as p:
 
     # ---------- Carga ----------
     ok('Carga', 'sin errores de JavaScript', not errs, '; '.join(errs)[:150])
-    ok('Carga', '10 calculadoras en el menú', pg.locator('#nav button').count() == 10, str(pg.locator('#nav button').count()))
+    NMOD = pg.locator('#nav button').count()
+    ok('Carga', '10 o más calculadoras en el menú', NMOD >= 10, str(NMOD))
     meta = pg.locator('meta[http-equiv="Content-Security-Policy"]')
     ok('Seguridad', 'CSP declarada', meta.count() == 1, meta.first.get_attribute('content') if meta.count() else 'ausente')
 
@@ -167,6 +168,27 @@ with sync_playwright() as p:
        and near(grab(t, 'EER propuesto'), 16) and near(ret, 0.5787, ab=0.002), t.replace('\n', ' | ').replace('\t', ' ')[-160:])
     pg.fill('#m_ha', '25'); ok('M10 Energía', 'horas > 24 rechazadas', 'Revise' in pg.locator('#mresult').inner_text())
 
+    # ---------- M11 Potencia eléctrica (si existe) ----------
+    if NMOD >= 11:
+        def m11(ph, mode, volts, value, pf):
+            pg.locator('#nav button').nth(10).click()
+            for d in pg.locator('#other details').all(): d.evaluate('e=>e.open=true')
+            for k, v in (('ph', ph), ('mode', mode)):
+                el = pg.locator(f'#m_{k}')
+                (el.select_option(v) if el.evaluate('e=>e.tagName') == 'SELECT' else el.fill(v))
+            for k, v in (('volts', volts), ('value', value), ('pf', pf)): pg.fill(f'#m_{k}', v)
+            return pg.locator('#mresult').inner_text()
+        for ph, mode, V, x, pf in (('3', '1', '220', '10', '0.85'), ('1', '1', '120', '10', '1'), ('3', '3', '440', '10', '0.9'), ('1', '2', '208', '5', '0.8')):
+            k = math.sqrt(3) if ph == '3' else 1; V_, x_, pf_ = float(V), float(x), float(pf)
+            S = k * V_ * x_ / 1000 if mode == '1' else x_ if mode == '2' else x_ / pf_
+            P, I = S * pf_, S * 1000 / (k * V_)
+            t = m11(ph, mode, V, x, pf)
+            ok('M11 Potencia', f'{"3φ" if ph=="3" else "1φ"} {V} V, dato {x} ({["A","kVA","kW"][int(mode)-1]}), FP {pf}',
+               near(grab(t, 'Potencia aparente'), S, ab=0.0006) and near(grab(t, 'Potencia activa'), P, ab=0.0006) and near(grab(t, 'Corriente por línea'), I, ab=0.006),
+               f'ref S={S:.3f} kVA P={P:.3f} kW I={I:.2f} A · app {t.replace(chr(10), " | ")[:110]}')
+        t = m11('3', '1', '220', '10', '1.2'); ok('M11 Potencia', 'FP > 1 rechazado', 'factor de potencia' in t.lower())
+        t = m11('3', '1', '0', '10', '0.9'); ok('M11 Potencia', 'tensión 0 rechazada', 'tensión' in t.lower())
+
     # ---------- Flujos ----------
     pg.locator('#nav button').nth(0).click()
     pg.select_option('#num', '2')
@@ -239,11 +261,11 @@ with sync_playwright() as p:
     m = b.new_context(viewport={'width': 375, 'height': 812}, device_scale_factor=2, is_mobile=True, has_touch=True, locale='es-CO').new_page()
     m.goto(URL)
     overflow = []
-    for i in range(10):
+    for i in range(m.locator('#nav button').count()):
         m.locator('#nav button').nth(i).click(); m.wait_for_timeout(50)
         if m.evaluate('document.documentElement.scrollWidth') > 375: overflow.append(i + 1)
         if SHOTS: (m.locator('#module1') if i == 0 else m.locator('#other')).screenshot(path=os.path.join(SHOTS, f'movil_M{i+1:02d}.png'))
-    ok('Móvil', 'sin desbordamiento horizontal en los 10 módulos (375 px)', not overflow, f'desbordan: {overflow}')
+    ok('Móvil', 'sin desbordamiento horizontal en todos los módulos (375 px)', not overflow, f'desbordan: {overflow}')
     navy = m.evaluate("document.getElementById('nav').getBoundingClientRect().top+scrollY")
     ok('Móvil', '[H-14 abierto] calculadoras a menos de 2 pantallas del inicio', navy < 1624, f'menú a {navy:.0f} px')
     b.close()
