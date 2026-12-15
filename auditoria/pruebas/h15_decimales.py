@@ -22,7 +22,7 @@ with sync_playwright() as p:
     v = typ('#m_q', '1.900'); t = pg.inner_text('#mresult')
     q = re.search(r'Velocidad media\s*\n?([\d.,]+) FPM', t)
     ok('RIESGO «1.900» (miles es-CO) → ¿se advierte?', pg.get_attribute('#m_q', 'aria-invalid') == 'true' or 'miles' in t.lower(),
-       f'se interpreta como {v} CFM → {q.group(1) if q else "?"} FPM, sin aviso')
+       f'aria-invalid={pg.get_attribute("#m_q", "aria-invalid")} · resultado: {t.strip()[:110]!r}')
     v = typ('#m_q', ',5'); ok('«,5» → 0.5 / .5 válido', v in ('.5', '0.5') and pg.get_attribute('#m_q', 'aria-invalid') == 'false', repr(v))
     v = typ('#m_q', '1,2,3'); ok('«1,2,3» → inválido', pg.get_attribute('#m_q', 'aria-invalid') == 'true', repr(v))
     v = typ('#m_q', 'abc'); ok('«abc» → inválido', pg.get_attribute('#m_q', 'aria-invalid') == 'true', repr(v))
