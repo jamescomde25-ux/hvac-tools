@@ -54,7 +54,7 @@ with sync_playwright() as p:
     bad = dict(x); bad['items'] = [dict(x['items'][0], module=99)]; json.dump(bad, open(f.name, 'w')); pg2.set_input_files('#surveyImport', f.name); pg2.wait_for_timeout(300)
     ok('Importación con módulo inválido rechazada', 'incompatible' in pg2.inner_text('#surveyStatus').lower(), pg2.inner_text('#surveyStatus'))
     # impresión
-    pg.evaluate("window.print=()=>{window.__printed={cls:document.body.classList.contains('survey-print'),h1:document.querySelector('#surveyPrintPage h1')?.textContent,secs:document.querySelectorAll('#surveyPrintPage section').length}}")
+    pg.evaluate("window.print=()=>{window.__printed={cls:document.body.classList.contains('survey-print'),h1:document.querySelector('#surveyPrintPage h1')?.textContent,secs:document.querySelectorAll('#surveyPrintPage section').length};window.dispatchEvent(new Event('afterprint'))}")
     pg.click('#surveyPrint'); pr = pg.evaluate('window.__printed')
     ok('Imprimir: arma informe con 3 secciones y modo survey-print durante print()', pr and pr['cls'] and pr['secs'] == 3, str(pr))
     ok('Imprimir: limpia el modo al terminar', not pg.evaluate("document.body.classList.contains('survey-print')"))
