@@ -7,7 +7,7 @@
 | Commit auditado | `634b5fe` (rama principal) |
 | Auditor | Claude (Anthropic), auditor técnico independiente |
 | Desarrollador principal | ChatGPT |
-| Fecha | 2026-12-15 |
+| Fecha | 2026-12-15 (seguimiento en la sección 10) |
 | Alcance | 10 calculadoras, módulo de diagnóstico, registro/historial, programación, seguridad, almacenamiento, interfaz y uso móvil |
 | Restricción respetada | No se modificó `index.html` ni la rama principal |
 
@@ -266,6 +266,42 @@ python3 reference.py                          # cálculos de referencia independ
 ```
 
 Archivos: `browser_tests.js` (casos ejecutados en la página), `run.py` (lanzador en Chrome y captura móvil), `reference.py` (referencia independiente), `results_app.json` y `results_ref.txt` (salidas de esta auditoría).
+
+---
+
+---
+
+## 10. Seguimiento (actualizado 2026-12-15 12:15, hora de Bogotá)
+
+### 10.1 Estado verificado
+| ID | Estado | Commit verificado | Evidencia |
+|---|---|---|---|
+| H-01 XSS | ✅ Cerrado | `34225f1` + O-01 `52726d1` | `aceptacion.py` 12/12 H-01; `h01_localstorage.py` |
+| H-02 Densidad | ✅ Cerrado | `50adc2c` + O-02/O-03 `fadcf87` | ρ(2600 m) = 0,876; M09 −27 %; M06 42,65 Pa |
+| H-03 Ocupantes | ✅ Cerrado | integrado en RC3 `a568df8` | valores iniciales 80/80 · 73/73 · 110/183 W |
+| H-04 `history()` | ✅ Cerrado | `3f66d9d` | `jsdom_check.js`: script completo |
+| H-05 Puntos de medición | ✅ Verificado (16 y 25 puntos) · H-05b abierto (Ak, recorridos circulares) | RC3 `a568df8` | 2798,6 CFM en el caso de 25 puntos |
+| H-06 Diámetro equivalente | ✅ Cerrado | RC3 `a568df8` | De 46,43 cm |
+| H-07 Arquitectura | ⚠️ Fase 1 sin regresiones | `6c6f387` | `run.py`: 0 diferencias frente a RC3 |
+| H-08 CSP | ⚠️ Fase 1 eficaz | `9c1e9bf` | `funcional.py` 54/55; red abortada con motivo `csp` |
+| H-09 a H-15 | Abiertos | — | — |
+| Vista previa `pruebas/rc3/` | ✅ Funcional; no incluye H-07/H-08 | `main` `9f54b8b` | `funcional.py` 51/55 |
+
+Prueba funcional integral por la interfaz: `auditoria/pruebas/funcional.py`. Evidencias: `auditoria/evidencias/9c1e9bf/`.
+
+### 10.2 Criterios de aceptación de los pendientes
+| ID | Criterio verificable |
+|---|---|
+| H-07 fase 2 | Código fuente sin minificar en el repositorio (líneas ≤ 200 caracteres), registro único de módulos `{fields, defaults, compute, render}`; `run.py` y `funcional.py` sin diferencias. |
+| H-08 fase 2 | 0 atributos `on*=` en el HTML y en las plantillas; CSP con `script-src 'self'` o *hash/nonce*, sin `'unsafe-inline'`; `funcional.py` 100 % con la CSP activa. |
+| H-05b | Campo opcional «Factor Ak (m² o ft²)» en salidas tipo rejilla: Q = Ak·V̄. Caso: Ak = 0,5 ft², V̄ = 500 FPM → 250 CFM. Recorrido circular de 2 diámetros × 5 puntos (10 lecturas) por áreas iguales. |
+| H-09 | Tolerancia configurable en M04 (por defecto ±5 %): E 1000 / I 999,9 → «Equilibrado (dentro de ±5 %)»; E 1000 / I 900 → «Déficit». |
+| H-10 | Moneda rotulada «$ (COP)» o «pesos»; retorno: inversión 0 → «Inmediato»; ahorro ≤ 0 → «Sin retorno (incrementa consumo)». |
+| H-11 | Aviso para 4000 ≤ Re < 5000 («transicional, Swamee-Jain fuera de rango»); selector de material (ε) y de tipo de codo (K) con su fuente. |
+| H-12 | `schemaVersion` en los registros nuevos; `migrate()` para los anteriores; abrir un registro sin `state[5..9]` conserva los valores por defecto (`m_rho`, ocupantes, etc.). |
+| H-13 | Una sola constante `CFM_TO_M3H = 1.69901079552`; `grep 1.6990108[^0-9]` sin coincidencias. |
+| H-14 | En 375×812 el menú de calculadoras queda a < 1624 px (2 pantallas); enlaces rápidos ≥ 44 px de alto; pestañas «Salida N» con `role="tab"` y `aria-selected`. |
+| H-15 | `inputmode="decimal"` en todos los campos numéricos; aviso visible cuando `validity.badInput` sea verdadero (por ejemplo, al teclear «1000,5»). |
 
 ---
 
