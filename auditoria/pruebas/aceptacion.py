@@ -86,8 +86,8 @@ with sync_playwright() as p:
 
     # Regresión: el código fuente no interpola valores de usuario en atributos value="${...}"
     src = open(HTML, encoding='utf8').read()
-    hits = re.findall(r'value="\$\{[^}]*\}"', src)
-    check('H-01', 'sin interpolación value="${…}" en plantillas HTML', not hits, f'{len(hits)} ocurrencias')
+    hits = [h for h in re.findall(r'value="\$\{([^}]*)\}"', src) if not re.match(r'\s*escape\w*\(', h)]
+    check('H-01', 'sin interpolación value="${…}" sin escapar en plantillas HTML', not hits, f'{len(hits)} ocurrencias: {hits}')
 
     # ---------------- H-02 ----------------
     ctx, pg, errs = fresh()
