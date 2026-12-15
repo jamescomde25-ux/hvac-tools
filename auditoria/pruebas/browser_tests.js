@@ -56,7 +56,7 @@ window.__pwned = false;
 const evil = E(`({meta:{pdv:'X1',site:'',city:'',tech:'',date:'2026-12-15',phase:'Antes',notes:''},module:0,data:Array.from({length:10},fresh),num:1,state:{},q:null,result:''})`);
 evil.data[0].w = '"><img src=x onerror="window.__pwned=true">';
 out.xss_passes_validRecord = E('validRecord')(JSON.parse(JSON.stringify(evil)));
-E('records').length=0; E('records').push(JSON.parse(JSON.stringify(evil))); E('history')();
+E('records').length=0; E('records').push(JSON.parse(JSON.stringify(evil))); E('typeof renderHistory==="function"?renderHistory:history')();
 [...document.querySelectorAll('#history button')].find(b => b.textContent === 'Abrir').click();
 await new Promise(r=>setTimeout(r,500));
 out.xss_img_injected = !!document.querySelector('#editor img');
