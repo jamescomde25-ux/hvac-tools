@@ -63,6 +63,7 @@ with sync_playwright() as p:
 
     def module(i, vals, shape=None):
         pg.locator('#nav button').nth(i).click()
+        for d in pg.locator('#other details').all(): d.evaluate('e=>e.open=true')
         if shape: pg.select_option('#m_shape', shape)
         for k, v in vals.items():
             pg.fill(f'#m_{k}', v)
