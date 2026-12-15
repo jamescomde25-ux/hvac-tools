@@ -271,7 +271,7 @@ Archivos: `browser_tests.js` (casos ejecutados en la página), `run.py` (lanzado
 
 ---
 
-## 10. Seguimiento (actualizado 2026-12-15 12:15, hora de Bogotá)
+## 10. Seguimiento (actualizado 2026-12-15 12:58, hora de Bogotá)
 
 ### 10.1 Estado verificado
 | ID | Estado | Commit verificado | Evidencia |
@@ -284,8 +284,13 @@ Archivos: `browser_tests.js` (casos ejecutados en la página), `run.py` (lanzado
 | H-06 Diámetro equivalente | ✅ Cerrado | RC3 `a568df8` | De 46,43 cm |
 | H-07 Arquitectura | ⚠️ Fase 1 sin regresiones | `6c6f387` | `run.py`: 0 diferencias frente a RC3 |
 | H-08 CSP | ⚠️ Fase 1 eficaz | `9c1e9bf` | `funcional.py` 54/55; red abortada con motivo `csp` |
-| H-09 a H-15 | Abiertos | — | — |
-| Vista previa `pruebas/rc3/` | ✅ Funcional; no incluye H-07/H-08 | `main` `9f54b8b` | `funcional.py` 51/55 |
+| H-10 Energía | ✅ R-10d cerrado (horas independientes) · R-10e (resultado a 961 px) y W-1 (aviso de vatios) pendientes | `3c9f664` → `e3726f1` → `1add94a` | `h10_usabilidad.py` 14/16; selector W/kW verificado |
+| H-14 Móvil | ✅ Cerrado: menú a 141 px, enlaces de 44 px, ARIA en pestañas · H-14b (flechas de teclado) pendiente | `4906646` → `3c9f664` | `funcional.py`, `h10_usabilidad.py` |
+| M11 Potencia eléctrica (función nueva) | ✅ Verificada · E-1 (rendimiento del motor) y E-2 (enlace con el diagnóstico) opcionales | `638000d` | 4 casos de referencia, validaciones, historial, XSS |
+| H-09, H-11, H-12, H-13, H-15 | Abiertos | — | — |
+| Vista previa `pruebas/rc3/` | ✅ Funcional; no incluye H-07 en adelante | `main` `9f54b8b` | `funcional.py` 51/55 |
+
+Cadena verificada sin regresiones: `release/1.0-rc3` → H-07 → H-08 → H-14 → H-10 (`3c9f664`, `e3726f1`) → M11 + R-10d (`1add94a`). `funcional.py`: **61/61**.
 
 Prueba funcional integral por la interfaz: `auditoria/pruebas/funcional.py`. Evidencias: `auditoria/evidencias/9c1e9bf/`.
 
@@ -302,6 +307,21 @@ Prueba funcional integral por la interfaz: `auditoria/pruebas/funcional.py`. Evi
 | H-13 | Una sola constante `CFM_TO_M3H = 1.69901079552`; `grep 1.6990108[^0-9]` sin coincidencias. |
 | H-14 | En 375×812 el menú de calculadoras queda a < 1624 px (2 pantallas); enlaces rápidos ≥ 44 px de alto; pestañas «Salida N» con `role="tab"` y `aria-selected`. |
 | H-15 | `inputmode="decimal"` en todos los campos numéricos; aviso visible cuando `validity.badInput` sea verdadero (por ejemplo, al teclear «1000,5»). |
+
+### 10.3 Lista de comprobación para publicar la 1.0 (propuesta)
+| # | Requisito | Responsable | Estado |
+|---|---|---|---|
+| 1 | Integrar la cadena verificada (H-07 … `1add94a`) en `release/1.0-rc3` | ChatGPT | Pendiente |
+| 2 | Regenerar `pruebas/rc3/` desde esa rama (con CSP) | ChatGPT | Pendiente |
+| 3 | `funcional.py`, `aceptacion.py`, `h10_usabilidad.py` y `jsdom_check.js` sobre el commit candidato | Claude | Al recibir el commit |
+| 4 | H-12 `schemaVersion` + `migrate()` (evita migraciones dolorosas después de 1.0) | ChatGPT | Pendiente |
+| 5 | H-15 entrada con coma decimal (riesgo de dato vacío silencioso en campo) | ChatGPT | Pendiente |
+| 6 | Decidir si M11 entra en 1.0 o en 1.1 | James | Pendiente |
+| 7 | Prueba de campo con 3 técnicos o administradores (criterio 6 de usabilidad de M10) | James | Pendiente |
+| 8 | Validación técnica por un ingeniero mecánico con matrícula de las fórmulas y los valores iniciales (ASHRAE, densidad, K, ε) | James | Pendiente |
+| 9 | Aprobación explícita para pasar `index.html` de producción en `main` | James | Pendiente |
+
+No bloquean la 1.0, pero conviene planificarlos: H-08 fase 2 (sin `'unsafe-inline'`), H-07 fase 2 (código sin minificar), H-05b (Ak y recorridos circulares), H-09, H-11, H-13, R-10e, W-1 y H-14b.
 
 ---
 
