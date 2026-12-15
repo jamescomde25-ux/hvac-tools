@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright
 HTML = os.path.abspath(sys.argv[1])
 URL = 'file://' + HTML
 CHROME = '/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None
+REF_M6_2600 = 42.591  # Colebrook, ρ(2600 m, 20 °C) = 0,8764 kg/m³ (ver reference.py)
 PAYLOAD = '"><img src=x onerror="window.__pwned=true">'
 results = []
 
@@ -91,34 +92,45 @@ with sync_playwright() as p:
 
     # ---------------- H-02 ----------------
     ctx, pg, errs = fresh()
-    alt = pg.evaluate("""()=>{const l=[...document.querySelectorAll('label')].find(l=>/altitud/i.test(l.textContent));
-        const i=l&&(l.querySelector('input')||document.getElementById(l.htmlFor));return i?(i.id||'sin-id'):null}""")
-    check('H-02', 'existe campo de altitud', alt is not None, f'id={alt}')
-    if alt:
-        def set_label(rx, val):
-            pg.evaluate("""([rx,val])=>{const l=[...document.querySelectorAll('label')].find(l=>new RegExp(rx,'i').test(l.textContent));
-              const i=l&&(l.querySelector('input')||document.getElementById(l.htmlFor));if(!i)return false;
-              i.value=val;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));return true}""", [rx, val])
-        set_label('altitud', '2600'); set_label(r'temperatura (del aire|de referencia|ambiente.*densidad|°C\)?$)', '20')
-        rho_txt = pg.evaluate("document.body.innerText.match(/(0[.,]8\\d{2})\\s*kg\\/m³/)?.[1]||null")
-        check('H-02', 'ρ mostrada a 2600 m y 20 °C ≈ 0,876 kg/m³ (±0,5 %)',
-              rho_txt is not None and abs(float(rho_txt.replace(',', '.')) - 0.8764) <= 0.0044, f'ρ={rho_txt}')
-        T19 = {'people': '50', 'ps': '75', 'pl': '55', 'light': '2000', 'equipment': '5000', 'factor': '50',
-               'kitchen': '3000', 'kl': '1000', 'wall': '100', 'uw': '2', 'dw': '8', 'roof': '200', 'ur': '1',
-               'dr': '15', 'solar': '1500', 'air': '1000', 'dt': '8', 'dh': '5', 'margin': '10'}
-        pg.evaluate('switchModule(8)')
-        for k, v in T19.items():
-            if pg.locator(f'#m_{k}').count():
-                pg.fill(f'#m_{k}', v); pg.dispatch_event(f'#m_{k}', 'input')
-        txt = pg.locator('#mresult').inner_text()
-        m = re.search(r'Aire exterior:\s*([\d.,]+)\s*kW', txt)
-        air = float(m.group(1).replace('.', '').replace(',', '.')) if m else None
-        check('H-02', 'M09 T19 a 2600 m: aire exterior ≈ 8,50 kW (±1 %) [antes 11,64]',
-              air is not None and abs(air - 8.501) <= 0.085, f'aire={air} kW')
-        pg.evaluate('switchModule(5)')
-        rho6 = pg.locator('#m_rho').input_value() if pg.locator('#m_rho').count() else None
-        check('H-02', 'M06 usa ρ calculada por defecto (≈0,876)',
-              rho6 not in (None, '') and abs(float(rho6.replace(',', '.')) - 0.8764) <= 0.0044, f'm_rho={rho6}')
+    has_fn = pg.evaluate('typeof airDensity==="function"')
+    if has_fn:
+        for z, ref in ((0, 1.2041), (1495, 1.0050), (2600, 0.8764)):
+            v = pg.evaluate(f'airDensity("{z}","20")')
+            check('H-02', f'airDensity({z} m, 20 °C) ≈ {ref} (±0,5 %)', abs(v - ref) / ref <= 0.005, f'{v:.4f}')
+    else:
+        check('H-02', 'existe función de densidad (airDensity)', False)
+    def num(txt, label):
+        m = re.search(label + r'\s*([\d.]*\d,\d+|\d+)\s*', txt)
+        return float(m.group(1).replace('.', '').replace(',', '.')) if m else None
+    T19 = {'people': '50', 'ps': '75', 'pl': '55', 'light': '2000', 'equipment': '5000', 'factor': '50',
+           'kitchen': '3000', 'kl': '1000', 'wall': '100', 'uw': '2', 'dw': '8', 'roof': '200', 'ur': '1',
+           'dr': '15', 'solar': '1500', 'air': '1000', 'dt': '8', 'dh': '5', 'margin': '10',
+           'alt': '2600', 'temp': '20'}
+    pg.evaluate('switchModule(8)')
+    present = pg.locator('#m_alt').count() > 0
+    check('H-02', 'M09 tiene campo de altitud (#m_alt)', present)
+    for k, v in T19.items():
+        if pg.locator(f'#m_{k}').count():
+            pg.fill(f'#m_{k}', v); pg.dispatch_event(f'#m_{k}', 'input')
+    txt = pg.locator('#mresult').inner_text()
+    air = num(txt, r'Aire exterior:')
+    check('H-02', 'M09 T19 a 2600 m/20 °C: aire exterior ≈ 8,50 kW (±1 %) [RC2: 11,64]',
+          air is not None and abs(air - 8.501) <= 0.085, f'aire={air} kW')
+    for k, v in (('alt', '0'), ('temp', '20')):
+        if pg.locator(f'#m_{k}').count(): pg.fill(f'#m_{k}', v); pg.dispatch_event(f'#m_{k}', 'input')
+    air0 = num(pg.locator('#mresult').inner_text(), r'Aire exterior:')
+    check('H-02', 'M09 T19 a nivel del mar ≈ 11,68 kW (±1 %)', air0 is not None and abs(air0 - 11.678) <= 0.117, f'aire={air0} kW')
+    # M06: caso T12 a 2600 m con densidad automática
+    pg.evaluate('switchModule(5)')
+    for k, v in {'shape': 'c', 'q': '1000', 'd': '30', 'l': '10', 'n90': '2', 'alt': '2600', 'temp': '20', 'rho': ''}.items():
+        if pg.locator(f'#m_{k}').count():
+            if k == 'shape': pg.select_option('#m_shape', 'c'); pg.dispatch_event('#m_shape', 'input')
+            else: pg.fill(f'#m_{k}', v); pg.dispatch_event(f'#m_{k}', 'input')
+    t6 = pg.locator('#mresult').inner_text()
+    tot = num(t6, r'Pérdida total del tramo\s*')
+    # referencia: Colebrook/Swamee-Jain con rho=0,8764 → pv y Re escalan; valor app esperado ≈ 42,5 Pa
+    check('H-02', 'M06 T12 a 2600 m usa ρ automática (pérdida total ≈ 42,6 Pa ±1,5 %)',
+          tot is not None and abs(tot - REF_M6_2600) / REF_M6_2600 <= 0.015, f'total={tot} Pa')
     ctx.close()
     b.close()
 
