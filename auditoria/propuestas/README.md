@@ -18,8 +18,8 @@ Estas propuestas **no modifican `index.html`** en ninguna rama: se entregan como
 - Reemplaza a `R-12a-R-12b-R-15a.patch`, cuya parte de H-12 ya está implementada por ChatGPT.
 
 ## v1.0-completa.patch (entrega final, 2026-12-16)
-- **Base:** `fix/H-12-history-compat` (`64ccaba`). Al aplicarlo se obtiene **byte a byte** el `HVAC_Tools_v1.0_completa.html` entregado al usuario (sha256 `0c51b877c34aeada…`, 65.347 bytes).
-- **Contenido:** el núcleo auditado (H-01 a H-15) + R-15a + `feature/restaurant-surveys` (`3ebf19a`: levantamientos y M12) con los conflictos resueltos, más:
+- **Base:** `fix/H-12-history-compat` (`64ccaba`). Al aplicarlo se obtiene **byte a byte** el `HVAC_Tools_v1.0_completa.html` entregado al usuario (sha256 `eea08939b46191bb…`, 66.879 bytes).
+- **Contenido:** el núcleo auditado (H-01 a H-15) + R-15a + `feature/restaurant-surveys` (`6fb5954`: levantamientos, M12 y comparativo Antes/Después por ítem) con los conflictos resueltos, más:
   - el **Registro de campo Antes/Después conserva su lugar** junto a los levantamientos (vista «Registro»), sin perder ninguna función;
   - todos los enlaces internos usan las vistas (incluido «Ver informe»);
   - transferencia de caudal a M12 (`actual`);
@@ -27,5 +27,6 @@ Estas propuestas **no modifican `index.html`** en ninguna rama: se entregan como
   - S-7: recalcular un ítem completa los valores con `STATE_DEFAULTS`;
   - R-15a en el diagnóstico agregado al informe;
   - M12: la nota cita los factores de referencia del IMC para campanas no listadas, por tipo y servicio;
-  - H-13: una sola constante 1,69901079552.
+  - H-13: una sola constante 1,69901079552;
+  - validación de la etapa del ítem (`Sin etapa`, `Antes`, `Después`) al importar.
 - **Aplicar:** `git checkout fix/H-12-history-compat && git apply auditoria/propuestas/v1.0-completa.patch`

@@ -59,6 +59,23 @@ with sync_playwright() as p:
     pg.click('#surveyPrint'); pr = pg.evaluate('window.__printed')
     ok('Imprimir: arma informe con 3 secciones y modo survey-print durante print()', pr and pr['cls'] and pr['secs'] == 3, str(pr))
     ok('Imprimir: limpia el modo al terminar', not pg.evaluate("document.body.classList.contains('survey-print')"))
+    # ---- Comparativo Antes/Después dentro del levantamiento (si existe) ----
+    if pg.evaluate("typeof surveyComparison==='function'"):
+        pg.locator('#quick a').first.click() if pg.locator('#quick a').count() else None
+        pg.locator('#nav button').nth(0).click(); ed = pg.locator('#editor'); pg.select_option('#num', '1')
+        for vals, et in ((['500', '520', '480', '500'], 'Antes'), (['600', '620', '580', '600'], 'Después')):
+            pg.locator('#nav button').nth(0).click()  # volver a la vista de calculadoras (elegir la etapa abre el informe)
+            ed.get_by_label('Ancho (cm)').fill('60'); ed.get_by_label('Alto (cm)').fill('40')
+            for i, v in enumerate(vals): ed.get_by_label(f'P{i+1} (FPM)').fill(v)
+            pg.fill('#surveyEquipment', 'Extractor E-1'); pg.click('#surveyAdd')
+            sel = pg.locator('#surveyItems select').last; sel.select_option(et)
+        cmp = pg.inner_text('#surveyItems')
+        ok('Comparativo Antes/Después en el levantamiento (1.291,7 → 1.550,0 CFM, +20,0 %)', 'Antes 1.291,7 CFM · Después 1.550,0 CFM · Diferencia 258,3 CFM' in cmp and 'Variación 20,0 %' in cmp, [l for l in cmp.splitlines() if 'Extractor E-1:' in l][:1])
+        with pg.expect_download() as dl3: pg.click('#surveyExport')
+        y = json.load(open(dl3.value.path())); y['items'][-1]['phase'] = '<b>x</b>'
+        f3 = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump(y, f3); f3.close()
+        pg.set_input_files('#surveyImport', f3.name); pg.wait_for_timeout(300)
+        ok('Etapa inválida en importación → rechazada', 'incompatible' in pg.inner_text('#surveyStatus').lower(), pg.inner_text('#surveyStatus'))
     # Registro de campo anterior
     ok('Registro de campo (guardar Antes/Después) sigue accesible', pg.is_visible('#saveRecord'), 'sección #fieldwork oculta, sin enlace')
     ok('Transferir caudal total a otro módulo sigue accesible', pg.is_visible('#transfer'))
