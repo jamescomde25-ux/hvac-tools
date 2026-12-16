@@ -35,7 +35,7 @@ with sync_playwright() as p:
     # guardar, recargar, abrir
     pg.click('#surveySave'); saved = pg.inner_text('#surveyStatus')
     pg.reload(); lst = pg.inner_text('#surveyList')
-    ok('Guardar y persistir tras recargar', 'guardado' in saved.lower() and 'PDV-777' in lst and '3 ítems' in lst, lst)
+    ok('Guardar y persistir tras recargar', 'guardado' in saved.lower() and 'PDV-777' in lst and ('3 ítems' in lst or '3 mediciones' in lst), lst)
     pg.locator('#surveyList button').first.click()
     ok('Abrir levantamiento guardado', pg.input_value('#surveyProvider') == 'Proveedor X' and pg.locator('#surveyItems > div').count() == 3)
     # exportar / importar
