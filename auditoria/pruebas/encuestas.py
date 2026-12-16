@@ -1,5 +1,5 @@
 """Flujo de levantamientos de restaurante (feature/restaurant-surveys). Uso: python3 encuestas.py /ruta/index.html"""
-import json, os, sys, tempfile
+import json, re, os, sys, tempfile
 from playwright.sync_api import sync_playwright
 import vistas  # abre la vista que contiene cada elemento (sin efecto en páginas sin vistas)
 URL = 'file://' + os.path.abspath(sys.argv[1]); R = []
@@ -31,7 +31,7 @@ with sync_playwright() as p:
     # ítem 3: diagnóstico
     pg.fill('#d_ext_m', '1800'); pg.fill('#d_ext_t', '2000'); pg.fill('#d_ext_p', '5')
     answers[:] = ['Zona de cocción', 'Revisar poleas']; pg.click('#surveyDiagAdd')
-    ok('Agregar diagnóstico', 'Diagnóstico técnico' in pg.inner_text('#surveyItems') and 'Extracción: Inferior al objetivo' in pg.inner_text('#surveyItems'))
+    ok('Agregar diagnóstico', 'Diagnóstico técnico' in pg.inner_text('#surveyItems') and re.search(r'(Caudal de e|E)xtracción: Inferior al objetivo', pg.inner_text('#surveyItems')))
     # guardar, recargar, abrir
     pg.click('#surveySave'); saved = pg.inner_text('#surveyStatus')
     pg.reload(); lst = pg.inner_text('#surveyList')

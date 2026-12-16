@@ -229,7 +229,7 @@ with sync_playwright() as p:
     pg.select_option('#diagDest', 'ext'); pg.click('#diagFlow')
     pg.fill('#d_ext_t', '2000'); pg.fill('#d_ext_p', '10'); pg.fill('#d_inj_m', '1800')
     dg = pg.inner_text('#diagResult')
-    ok('Flujo', 'diagnóstico: caudal importado y evaluado', 'Extracción: Dentro de tolerancia' in dg and 'Inyección/extracción' in dg, dg.split('\n')[0])
+    ok('Flujo', 'diagnóstico: caudal importado y evaluado', re.search(r'(Caudal de e|E)xtracción: Dentro de tolerancia', dg) and 'Inyección/extracción' in dg, dg.split('\n')[0])
     pg.fill('#d_amp_m', '12'); pg.fill('#d_amp_t', '10')
     ok('Flujo', 'diagnóstico: corriente sobre el límite', 'Superior al límite' in pg.inner_text('#diagResult'))
 
