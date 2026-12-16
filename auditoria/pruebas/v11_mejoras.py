@@ -35,12 +35,16 @@ with sync_playwright() as p:
             (el.select_option(v) if el.evaluate('e=>e.tagName') == 'SELECT' else el.fill(v))
         return pg.inner_text('#mresult')
     num = lambda t, l: float(re.search(re.escape(l) + r'\s*\n?([\d.,]+)', t).group(1).replace('.', '').replace(',', '.'))
-    t = m11('3', '3', '440', '10', '0.85', '90'); Pel = 10 / 0.9; S = Pel / 0.85; I = S * 1000 / (math.sqrt(3) * 440)
+    SHAFT = '4' if pg.locator('#m_mode option[value="4"]').count() else '3'  # f8402ae: modo explícito «potencia mecánica al eje»
+    t = m11('3', SHAFT, '440', '10', '0.85', '90'); Pel = 10 / 0.9; S = Pel / 0.85; I = S * 1000 / (math.sqrt(3) * 440)
     ok('E-1 kW de placa 10 kW, η 90 % → eléctrica 11,111 kW, 13,072 kVA, 17,15 A', abs(num(t, 'Potencia activa') - Pel) < 0.001 and abs(num(t, 'Potencia aparente') - S) < 0.001 and abs(num(t, 'Corriente por línea') - I) < 0.006 and 'Potencia al eje (placa)' in t, t.replace(chr(10), ' | '))
     t = m11('3', '1', '220', '10', '0.85', '90'); P = math.sqrt(3) * 220 * 10 / 1000 * 0.85
     ok('E-1 con amperios, η 90 % → potencia al eje estimada = P × η', abs(num(t, 'Potencia al eje estimada') - P * 0.9) < 0.001, f'ref {P*0.9:.3f}')
     t = m11('3', '3', '440', '10', '0.85', ''); ok('E-1 sin rendimiento: kW se toma como eléctrico (igual que la 1.0)', abs(num(t, 'Potencia activa') - 10) < 0.001 and 'eje' not in t)
     t = m11('3', '3', '440', '10', '0.85', '120'); ok('E-1 rendimiento 120 % → rechazado', 'Rendimiento del motor' in t)
+    if SHAFT == '4':
+        t = m11('3', '4', '440', '10', '0.85', ''); ok('E-1 modo eje sin rendimiento → pide el rendimiento', 'rendimiento' in t.lower() and 'kVA' not in t, t[:90])
+        t = m11('3', '3', '440', '10', '0.85', '90'); ok('E-1 modo kW eléctrico + η → eléctrica 10 kW y eje estimado 9 kW', abs(num(t, 'Potencia activa') - 10) < 0.001 and abs(num(t, 'Potencia al eje estimada') - 9) < 0.001)
     ok('Sin errores JS', not errs, '; '.join(errs)[:150])
     b.close()
 print(f"\nResumen: {sum(R)}/{len(R)} PASS"); sys.exit(0 if all(R) else 1)
