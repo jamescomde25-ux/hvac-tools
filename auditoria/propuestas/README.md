@@ -30,3 +30,9 @@ Estas propuestas **no modifican `index.html`** en ninguna rama: se entregan como
   - H-13: una sola constante 1,69901079552;
   - validación de la etapa del ítem (`Sin etapa`, `Antes`, `Después`) al importar.
 - **Aplicar:** `git checkout fix/H-12-history-compat && git apply auditoria/propuestas/v1.0-completa.patch`
+
+## fase-validacion.patch (sobre `release/1.0-candidate` `d269275`)
+Una línea: valida `phase ∈ {Sin etapa, Antes, Después}` en `surveyValid`. Se perdió al integrar `a2d7e3c` en paralelo con mi versión. Al aplicarlo, `release/1.0-candidate` queda **byte a byte** igual a `HVAC_Tools_v1.0_final.html` entregado al usuario (sha256 `bafd15e173b5c468…`, 67.295 bytes).
+```bash
+git checkout release/1.0-candidate && git apply auditoria/propuestas/fase-validacion.patch
+```
