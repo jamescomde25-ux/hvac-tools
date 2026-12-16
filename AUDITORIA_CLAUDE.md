@@ -7,7 +7,7 @@
 | Commit auditado | `634b5fe` (rama principal) |
 | Auditor | Claude (Anthropic), auditor técnico independiente |
 | Desarrollador principal | ChatGPT |
-| Fecha | 2026-12-15 (seguimiento en la sección 10) |
+| Fecha | 2026-12-15 a 2026-12-16 (seguimiento en la sección 10, cierre en la 11) |
 | Alcance | 10 calculadoras, módulo de diagnóstico, registro/historial, programación, seguridad, almacenamiento, interfaz y uso móvil |
 | Restricción respetada | No se modificó `index.html` ni la rama principal |
 
@@ -322,6 +322,26 @@ Prueba funcional integral por la interfaz: `auditoria/pruebas/funcional.py`. Evi
 | 9 | Aprobación explícita para pasar `index.html` de producción en `main` | James | Pendiente |
 
 No bloquean la 1.0, pero conviene planificarlos: H-08 fase 2 (sin `'unsafe-inline'`), H-07 fase 2 (código sin minificar), H-05b (Ak y recorridos circulares), H-09, H-11, H-13, R-10e, W-1 y H-14b.
+
+---
+
+## 11. Cierre de la auditoría y entrega final (2026-12-16)
+
+**Versión final entregada:** `HVAC_Tools_v1.0_final.html` (67.295 bytes, sha256 `bafd15e173b5c468…`) = `release/1.0-candidate` (`d269275`) + `auditoria/propuestas/fase-validacion.patch`.
+
+| Contenido | Estado |
+|---|---|
+| 12 calculadoras (M01–M12), diagnóstico técnico, levantamientos de restaurante con comparativo Antes/Después, registro Antes/Después anterior, historial, impresión/PDF | ✅ |
+| Menú de 4 pantallas (Calculadoras HVAC · Registro de campo · Diagnóstico técnico · Informes e historial) | ✅ |
+| Seguridad: XSS (H-01), CSP y red bloqueada (H-08 fase 1), validación de importaciones (registros y levantamientos) | ✅ |
+| Técnica: densidad por altitud (H-02), ocupantes ASHRAE (H-03), 16/25 puntos (H-05), diámetro equivalente (H-06), referencias IMC en M12 | ✅ |
+| Datos: versión de esquema y migración (H-12), cuarentena de registros inválidos (O-01), coma decimal y aviso de miles (H-15, R-15a) | ✅ |
+
+**Batería final:** `funcional.py` 61/61 · `aceptacion.py` 18/18 · `encuestas.py` 18/18 · `h12_esquema.py` 14/14 · `h15_decimales.py` 13/13 · `h10_usabilidad.py` 14/16 · `jsdom_check.js` sin errores · `run.py` sin diferencias numéricas.
+
+**Abiertos, no bloqueantes:** H-07 y H-08 fase 2 (código sin minificar, sin `'unsafe-inline'`), H-05b (factor Ak, recorridos circulares), H-09 (tolerancia del balance), H-11 (tablas de ε y K), H-14b (flechas de teclado), R-10e (resultado de M10 bajo el primer pantallazo), W-1 (aviso de vatios), E-1/E-2 (M11), S-2b (verificar la impresión en un iPhone real).
+
+**Requisitos fuera del alcance del auditor (James):** prueba de campo con técnicos, validación por un ingeniero mecánico con matrícula y aprobación para publicar en `main`.
 
 ---
 
