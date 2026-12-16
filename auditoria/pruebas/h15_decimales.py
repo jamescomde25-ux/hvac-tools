@@ -24,6 +24,9 @@ with sync_playwright() as p:
     q = re.search(r'Velocidad media\s*\n?([\d.,]+) FPM', t)
     ok('RIESGO «1.900» (miles es-CO) → ¿se advierte?', pg.get_attribute('#m_q', 'aria-invalid') == 'true' or 'miles' in t.lower(),
        f'aria-invalid={pg.get_attribute("#m_q", "aria-invalid")} · resultado: {t.strip()[:110]!r}')
+    for txt, exp_v, exp_inv in (('1,500', '1.5000', 'false'), ('12,750', '12.7500', 'false'), ('1.500', '1.500', 'true')):
+        v = typ('#m_q', txt)
+        ok(f'R-15b teclear «{txt}» → {exp_v} aria-invalid={exp_inv}', v == exp_v and pg.get_attribute('#m_q', 'aria-invalid') == exp_inv, f'{v!r} {pg.get_attribute("#m_q", "aria-invalid")}')
     v = typ('#m_q', ',5'); ok('«,5» → 0.5 / .5 válido', v in ('.5', '0.5') and pg.get_attribute('#m_q', 'aria-invalid') == 'false', repr(v))
     v = typ('#m_q', '1,2,3'); ok('«1,2,3» → inválido', pg.get_attribute('#m_q', 'aria-invalid') == 'true', repr(v))
     v = typ('#m_q', 'abc'); ok('«abc» → inválido', pg.get_attribute('#m_q', 'aria-invalid') == 'true', repr(v))
