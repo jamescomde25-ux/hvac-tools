@@ -14,3 +14,18 @@ def _wrap(name):
     setattr(Page, name, f)
 for n in ('fill', 'click', 'check', 'select_option', 'input_value', 'inner_text', 'set_input_files', 'locator', 'dispatch_event', 'is_visible', 'get_attribute'):
     _wrap(n)
+
+# Etiquetas: acepta los nombres anteriores y los de ca187cc («Ancho interior (cm)», «Punto 1 (FPM)»).
+import re as _re
+from playwright.sync_api._generated import Locator as _Locator
+def _label_map(text):
+    if not isinstance(text, str): return text
+    m = _re.fullmatch(r'(Ancho|Alto|Diámetro) \(cm\)', text)
+    if m: return _re.compile(rf'^\s*{m.group(1)}( interior)? \(cm\)\s*$')
+    m = _re.fullmatch(r'P(\d+) \(FPM\)', text)
+    if m: return _re.compile(rf'^\s*(P|Punto )({m.group(1)}) \(FPM\)\s*$')
+    return text
+for _cls in (_Locator, Page):
+    _orig_gbl = _cls.get_by_label
+    def _gbl(self, text, *a, _o=_orig_gbl, **k): return _o(self, _label_map(text), *a, **k)
+    _cls.get_by_label = _gbl
