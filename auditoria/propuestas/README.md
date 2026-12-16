@@ -16,3 +16,16 @@ Estas propuestas **no modifican `index.html`** en ninguna rama: se entregan como
 - **Aplicar:** `git checkout fix/H-12-history-compat && git apply auditoria/propuestas/R-15a.patch`
 - **Pruebas con el parche:** `h15_decimales.py` 13/13 · `h12_esquema.py` 14/14 · `funcional.py` 61/61 · `aceptacion.py` 18/18 · `h10_usabilidad.py` 14/16 (sin cambios) · jsdom sin errores · `run.py` **0 diferencias** frente a `64ccaba`.
 - Reemplaza a `R-12a-R-12b-R-15a.patch`, cuya parte de H-12 ya está implementada por ChatGPT.
+
+## v1.0-completa.patch (entrega final, 2026-12-16)
+- **Base:** `fix/H-12-history-compat` (`64ccaba`). Al aplicarlo se obtiene **byte a byte** el `HVAC_Tools_v1.0_completa.html` entregado al usuario (sha256 `0c51b877c34aeada…`, 65.347 bytes).
+- **Contenido:** el núcleo auditado (H-01 a H-15) + R-15a + `feature/restaurant-surveys` (`3ebf19a`: levantamientos y M12) con los conflictos resueltos, más:
+  - el **Registro de campo Antes/Después conserva su lugar** junto a los levantamientos (vista «Registro»), sin perder ninguna función;
+  - todos los enlaces internos usan las vistas (incluido «Ver informe»);
+  - transferencia de caudal a M12 (`actual`);
+  - S-2b: respaldo de impresión con `matchMedia('print')` y temporizador;
+  - S-7: recalcular un ítem completa los valores con `STATE_DEFAULTS`;
+  - R-15a en el diagnóstico agregado al informe;
+  - M12: la nota cita los factores de referencia del IMC para campanas no listadas, por tipo y servicio;
+  - H-13: una sola constante 1,69901079552.
+- **Aplicar:** `git checkout fix/H-12-history-compat && git apply auditoria/propuestas/v1.0-completa.patch`
