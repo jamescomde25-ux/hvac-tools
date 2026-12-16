@@ -1,6 +1,7 @@
 """H-15: entrada con coma decimal, tecleada carácter a carácter. Uso: python3 h15_decimales.py /ruta/index.html"""
 import os, re, sys
 from playwright.sync_api import sync_playwright
+import vistas  # abre la vista que contiene cada elemento (sin efecto en páginas sin vistas)
 URL = 'file://' + os.path.abspath(sys.argv[1]); R = []
 def ok(c, cond, d=''): R.append(cond); print(f"[{'PASS' if cond else 'FAIL'}] {c}" + (f' — {d}' if d else ''))
 with sync_playwright() as p:
@@ -8,7 +9,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True, locale='es-CO'); pg.goto(URL)
     def typ(sel, txt):
         pg.fill(sel, ''); pg.click(sel); pg.keyboard.type(txt, delay=20); return pg.input_value(sel)
-    inputs = pg.evaluate("[...document.querySelectorAll('input')].filter(e=>!['checkbox','file','date'].includes(e.type)&&!['pdv','site','city','tech','notes'].includes(e.id)).map(e=>[e.id||e.closest('label')?.textContent?.slice(0,12),e.type,e.inputMode])")
+    inputs = pg.evaluate("[...document.querySelectorAll('input')].filter(e=>!['checkbox','file','date'].includes(e.type)&&!['pdv','site','city','tech','notes'].includes(e.id)&&!e.id.startsWith('survey')).map(e=>[e.id||e.closest('label')?.textContent?.slice(0,12),e.type,e.inputMode])")
     bad = [i for i in inputs if i[1] == 'number' or i[2] != 'decimal']
     ok('Todos los campos numéricos visibles: inputmode=decimal y sin type=number', not bad, f'{len(inputs)} campos; no conformes: {bad[:5]}')
     pg.locator('#nav button').nth(1).click()

@@ -1,6 +1,7 @@
 """H-12: versión de esquema y migración. Uso: python3 h12_esquema.py /ruta/index.html"""
 import json, os, sys, tempfile
 from playwright.sync_api import sync_playwright
+import vistas  # abre la vista que contiene cada elemento (sin efecto en páginas sin vistas)
 URL = 'file://' + os.path.abspath(sys.argv[1]); R = []
 def ok(c, cond, d=''): R.append(cond); print(f"[{'PASS' if cond else 'FAIL'}] {c}" + (f' — {d}' if d else ''))
 blank = {'shape': 'r', 'w': '', 'h': '', 'd': '', 'n': 4, 'v': [''] * 9}

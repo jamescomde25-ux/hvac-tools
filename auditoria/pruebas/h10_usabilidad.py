@@ -1,6 +1,7 @@
 """Pruebas específicas de usabilidad M10 (H-10) y accesibilidad H-14. Uso: python3 h10_usabilidad.py /ruta/index.html"""
 import re, sys, os
 from playwright.sync_api import sync_playwright
+import vistas  # abre la vista que contiene cada elemento (sin efecto en páginas sin vistas)
 URL = 'file://' + os.path.abspath(sys.argv[1]); R = []
 def ok(c, cond, d=''): R.append(cond); print(f"[{'PASS' if cond else 'FAIL'}] {c}" + (f' — {d}' if d else ''))
 with sync_playwright() as p:

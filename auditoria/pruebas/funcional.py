@@ -7,6 +7,7 @@ copia al portapapeles, impresión, reinicio, CSP y bloqueo de red, y vista móvi
 """
 import json, math, os, re, sys, tempfile
 from playwright.sync_api import sync_playwright
+import vistas  # abre la vista que contiene cada elemento (sin efecto en páginas sin vistas)
 
 HTML = os.path.abspath(sys.argv[1]); URL = 'file://' + HTML
 SHOTS = sys.argv[2] if len(sys.argv) > 2 else None

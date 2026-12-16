@@ -1,6 +1,7 @@
 """Flujo de levantamientos de restaurante (feature/restaurant-surveys). Uso: python3 encuestas.py /ruta/index.html"""
 import json, os, sys, tempfile
 from playwright.sync_api import sync_playwright
+import vistas  # abre la vista que contiene cada elemento (sin efecto en páginas sin vistas)
 URL = 'file://' + os.path.abspath(sys.argv[1]); R = []
 def ok(c, cond, d=''): R.append(bool(cond)); print(f"[{'PASS' if cond else 'FAIL'}] {c}" + (f' — {d}' if d else ''))
 with sync_playwright() as p:

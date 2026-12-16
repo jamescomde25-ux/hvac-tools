@@ -6,6 +6,7 @@ Salida: PASS/FAIL por criterio y código de salida 0 solo si todo pasa.
 """
 import json, os, re, sys, tempfile
 from playwright.sync_api import sync_playwright
+import vistas  # abre la vista que contiene cada elemento (sin efecto en páginas sin vistas)
 
 HTML = os.path.abspath(sys.argv[1])
 URL = 'file://' + HTML
@@ -39,7 +40,7 @@ def variants():
 def import_file(page, records):
     f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)
     json.dump(records, f); f.close()
-    page.set_input_files('input[type=file]', f.name)
+    page.set_input_files('#importHistory', f.name)
     page.wait_for_timeout(300)
     return page.locator('#status').inner_text()
 

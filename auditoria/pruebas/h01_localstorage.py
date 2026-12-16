@@ -1,6 +1,7 @@
 # Verifica el filtrado de registros inválidos ya guardados en localStorage (H-01, observación O-01). Uso: python3 h01_localstorage.py /ruta/index.html
 import json,sys
 from playwright.sync_api import sync_playwright
+import vistas  # abre la vista que contiene cada elemento (sin efecto en páginas sin vistas)
 url='file://'+sys.argv[1]
 blank={'shape':'r','w':'','h':'','d':'','n':4,'v':['']*9}
 def rec(pdv,w='60'):
