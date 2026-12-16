@@ -26,6 +26,21 @@ with sync_playwright() as p:
     t1 = pg.inner_text('#mresult'); pg.fill('#m_rough', '0.09'); t2 = pg.inner_text('#mresult')
     g = lambda t: float(re.search(r'Pérdida total del tramo\s*\n?([\d.,]+)', t).group(1).replace('.', '').replace(',', '.'))
     ok('H-11 elegir ε = 0,09 recalcula (pérdida menor que con 0,15)', g(t2) < g(t1), f'{g(t1)} → {g(t2)} Pa')
+    # E-1: rendimiento del motor en M11
+    import math
+    pg.locator('#nav button').nth(10).click()
+    def m11(ph, mode, V, x, pf, eff):
+        for k, v in (('ph', ph), ('mode', mode), ('volts', V), ('value', x), ('pf', pf), ('eff', eff)):
+            el = pg.locator(f'#m_{k}')
+            (el.select_option(v) if el.evaluate('e=>e.tagName') == 'SELECT' else el.fill(v))
+        return pg.inner_text('#mresult')
+    num = lambda t, l: float(re.search(re.escape(l) + r'\s*\n?([\d.,]+)', t).group(1).replace('.', '').replace(',', '.'))
+    t = m11('3', '3', '440', '10', '0.85', '90'); Pel = 10 / 0.9; S = Pel / 0.85; I = S * 1000 / (math.sqrt(3) * 440)
+    ok('E-1 kW de placa 10 kW, η 90 % → eléctrica 11,111 kW, 13,072 kVA, 17,15 A', abs(num(t, 'Potencia activa') - Pel) < 0.001 and abs(num(t, 'Potencia aparente') - S) < 0.001 and abs(num(t, 'Corriente por línea') - I) < 0.006 and 'Potencia al eje (placa)' in t, t.replace(chr(10), ' | '))
+    t = m11('3', '1', '220', '10', '0.85', '90'); P = math.sqrt(3) * 220 * 10 / 1000 * 0.85
+    ok('E-1 con amperios, η 90 % → potencia al eje estimada = P × η', abs(num(t, 'Potencia al eje estimada') - P * 0.9) < 0.001, f'ref {P*0.9:.3f}')
+    t = m11('3', '3', '440', '10', '0.85', ''); ok('E-1 sin rendimiento: kW se toma como eléctrico (igual que la 1.0)', abs(num(t, 'Potencia activa') - 10) < 0.001 and 'eje' not in t)
+    t = m11('3', '3', '440', '10', '0.85', '120'); ok('E-1 rendimiento 120 % → rechazado', 'Rendimiento del motor' in t)
     ok('Sin errores JS', not errs, '; '.join(errs)[:150])
     b.close()
 print(f"\nResumen: {sum(R)}/{len(R)} PASS"); sys.exit(0 if all(R) else 1)
