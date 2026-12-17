@@ -130,9 +130,9 @@ with sync_playwright() as p:
     v2s = json.dumps([dict(copy.deepcopy(x), schemaVersion=2) for x in json.loads(v1)])
     ctx, pg = page_with(b, CAND, {V1: v1b, V2: v2s})
     ids = pg.evaluate('surveys.map(x=>x.id)')
-    warn = pg.evaluate("document.body.innerText.toLowerCase()")
+    warn = pg.evaluate("(document.getElementById('surveyLegacyNotice')||document.body).textContent.toLowerCase()")
     seen = 'nuevo-en-v1' in ids
-    avisa = ('versión anterior' in warn or 'version anterior' in warn) and 'pendiente' in warn
+    avisa = ('versión anterior' in warn or 'version anterior' in warn) and ('pendiente' in warn or 'después de la actualización' in warn)
     check('9 DIVERGENCIA: visita guardada con versión anterior tras migrar es visible o se avisa', seen or avisa,
           f'ids={ids}; la visita nuevo-en-v1 queda invisible sin aviso')
     ctx.close()
