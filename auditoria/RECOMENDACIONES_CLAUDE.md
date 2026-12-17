@@ -40,7 +40,7 @@
 |---|---|---|
 | 3.1 | **Aplicación instalable (PWA)**: `manifest.json` y *service worker* | Ícono en el celular, arranque sin conexión garantizado y actualizaciones controladas |
 | 3.2 | **Exportar el informe del PDV a PDF y CSV** directamente | Entregable al cliente sin pasar por la impresión del navegador; análisis en hojas de cálculo |
-| 3.3 | **Identificador de versión visible** en el pie de página: revisar que muestre `dbd56c0` | Saber qué versión usa cada técnico al reportar un problema |
+| 3.3 | **Identificador de versión visible**: hoy solo se lee «v1.0»; agregar la versión y el commit (por ejemplo, «v1.0.2 · dbd56c0») | Saber qué versión usa cada técnico al reportar un problema |
 | 3.4 | **Recordatorio de respaldo** cuando haya más de N visitas sin exportar | Reduce el riesgo de pérdida de datos |
 | 3.5 | **Datos del instrumento** (modelo, número de serie, fecha de calibración) en cada levantamiento | Trazabilidad de las mediciones ante el cliente |
 | 3.6 | **Límite de almacenamiento**: avisar al acercarse a la cuota del navegador (unos 5 MB) | `localStorage` tiene capacidad limitada si se acumulan muchas visitas |
