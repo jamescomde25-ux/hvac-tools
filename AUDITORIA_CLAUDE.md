@@ -345,4 +345,16 @@ No bloquean la 1.0, pero conviene planificarlos: H-08 fase 2 (sin `'unsafe-inlin
 
 ---
 
+## 12. Publicación en producción (2026-12-16, 19:49 hora de Bogotá)
+
+- **Commit:** `main` `e8d3d0c` «Release HVAC Tools 1.0 audited candidate d35c5f3».
+- **Verificación:** `main:index.html` es **idéntico byte a byte** a `release/1.0-candidate` `d35c5f3` (sha256 `650b9ff7e3e4e50d…`).
+- **Batería sobre lo publicado:** `funcional.py` 61/61 · `aceptacion.py` 18/18 · `encuestas.py` 18/18 · `diag_zonas.py` 22/22 · `informes_pdv.py` 13/13 · `v11_mejoras.py` 23/23 · `h10_usabilidad.py` 16/16 · `h12_esquema.py` 14/14 · `h15_decimales.py` 16/16 · jsdom sin errores.
+- **Migración real:** un registro guardado con RC2 (`634b5fe`) en el mismo navegador aparece en la versión publicada y se abre con sus datos (1.291,7 CFM, PDV conservado), sin pérdidas ni cuarentena.
+- **Vista previa** `pruebas/rc3/` = `d35c5f3` + aviso + almacenamiento aislado.
+
+**Estado: versión 1.0 publicada y verificada.** Quedan como responsabilidad del equipo la prueba de campo (`auditoria/PRUEBA_DE_CAMPO_v1.0.md`) y la validación por un ingeniero mecánico con matrícula. Mejoras futuras: rama `1.1` (H-05b, H-07/H-08 fase 2).
+
+---
+
 *Informe elaborado por Claude como auditor independiente. Las cifras normativas marcadas para verificación (ASHRAE, SMACNA) deben confirmarse en la edición vigente que adopte el proyecto. Esta auditoría no sustituye la validación por un ingeniero mecánico con matrícula profesional.*
