@@ -36,3 +36,11 @@ Una línea: valida `phase ∈ {Sin etapa, Antes, Después}` en `surveyValid`. Se
 ```bash
 git checkout release/1.0-candidate && git apply auditoria/propuestas/fase-validacion.patch
 ```
+
+## C1-C2-poleas.patch (sobre `release/1.0-candidate` `0da199d`)
+- **C-1:** las combinaciones orientativas y los ejemplos parten de poleas motrices de 8, 10, 12, 15 y 18 cm, y nunca proponen poleas motrices menores a 8 cm sin advertirlo. Incluye «verifique el diámetro mínimo según la sección de correa y el fabricante».
+- **C-2:** si la RPM objetivo es mayor que la actual, aparece una alerta destacada (`role="alert"`) con el % de aumento de velocidad y de potencia por afinidad.
+- Pruebas: `funcional.py` 61/61 · `aceptacion.py` 18/18 · `encuestas.py` 18/18 · `diag_zonas.py` 22/22 · `informes_pdv.py` 13/13 · `v11_mejoras.py` 23/23 · `h10_usabilidad.py` 16/16 · `h12_esquema.py` 14/14 · `h15_decimales.py` 16/16 · jsdom sin errores.
+```bash
+git checkout release/1.0-candidate && git apply auditoria/propuestas/C1-C2-poleas.patch
+```
