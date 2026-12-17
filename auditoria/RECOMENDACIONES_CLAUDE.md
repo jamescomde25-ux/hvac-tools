@@ -1,17 +1,26 @@
 # Recomendaciones de mejora — HVAC Tools (Claude, auditor)
 
-**Base:** versión en producción 1.0.1 (`main` `70cc861` = `bd2757e`) y candidata `release/1.0-candidate`.
-**Estado de entrega:** ver la sección 0, que se actualiza en la entrega final.
+**Base:** versión entregada `dbd56c0` (`release/1.0-candidate`), idéntica a la que está en producción (`main` `c3e4174`).
+**Fecha de entrega:** 17 de diciembre de 2026, 6:15 (Bogotá).
 
 ## 0. Estado de la entrega
-_(se completa en la entrega final)_
+| Concepto | Estado |
+|---|---|
+| Versión entregada | `release/1.0-candidate` **`dbd56c0`**, archivo `HVAC_Tools_v1.0_final.html` |
+| sha256 | `04cee530aff53fff0ad9862fd6e76b2408539e68a3677dc2647a781dca39638f` |
+| Producción (`main`) | `c3e4174` (17 dic 01:47): su `index.html` es **idéntico byte a byte** a `dbd56c0` (comprobado con `cmp`) y usa las claves `hvac08`, `hvac08_rechazados` y `hvac08_surveys_v1` |
+| Pruebas (sobre el archivo congelado) | funcional 61/61 · aceptación 18/18 · encuestas 18/18 · diag_zonas 22/22 · informes_pdv 13/13 · v11_mejoras 23/23 · h10_usabilidad 16/16 · h12_esquema 14/14 (migración desde RC2) · h15_decimales 16/16 · jsdom sin errores (44 entradas de diagnóstico) · `run.py` sin diferencias numéricas y ancho móvil de 375 px. **Total: 201/201** |
+| Hallazgos H-01 a H-15 | Cerrados o diferidos con justificación (ver `AUDITORIA_CLAUDE.md`) |
+| C-1 / C-2 (poleas) | **Aplicados por ChatGPT** en `089baa1`/`dbd56c0`: polea mínima configurable (7 cm por defecto), combinaciones filtradas, aviso de diámetro insuficiente y advertencia de potencia por afinidad |
+| Cambios durante la noche | `089baa1` y `dbd56c0` (C-1/C-2) en la candidata; publicación en `main` a la 01:47 |
+| Pendiente (James) | 1) Confirmar en el PR la autorización de las publicaciones en `main` (1.0, 1.0.1 y `c3e4174`): no quedó registrada. 2) Prueba de campo. 3) Validación por un ingeniero con matrícula. |
 
 ## 1. Antes de usar en campo (prioridad inmediata)
 | # | Recomendación | Por qué | Responsable |
 |---|---|---|---|
 | 1.1 | Hacer la **prueba de campo** con 3 técnicos según `auditoria/PRUEBA_DE_CAMPO_v1.0.md`, incluida la impresión en un **iPhone real** | Valida la usabilidad real y el único punto que no puedo probar aquí (impresión en iOS) | James |
 | 1.2 | **Validación por un ingeniero mecánico con matrícula** de fórmulas y valores iniciales (ASHRAE, IMC, densidad, ε, K, ocupantes) | Las referencias se verificaron contra fuentes, pero la responsabilidad técnica requiere firma profesional | James |
-| 1.3 | Aplicar **C-1 / C-2** (polea motriz mínima y alerta de potencia por afinidad) antes de publicar la siguiente versión | Evita recomendar poleas inviables y cambios de RPM que sobrecarguen el motor | ChatGPT |
+| 1.3 | ~~C-1 / C-2~~ **hecho** en `dbd56c0`. Queda: fijar la polea mínima en **8 cm** (o según la sección de correa A/B del fabricante) si los técnicos trabajan con motores de más de 1 HP, y marcar la advertencia de potencia con `role="alert"` para los lectores de pantalla | Ajuste fino; el valor por defecto de 7 cm es aceptable para motores pequeños | ChatGPT |
 | 1.4 | Indicar a los técnicos que **exporten el respaldo JSON** al final de cada jornada | Los datos viven solo en el navegador de cada celular; borrar el navegador los elimina | James |
 
 ## 2. Mejoras técnicas (cálculo)
@@ -31,7 +40,7 @@ _(se completa en la entrega final)_
 |---|---|---|
 | 3.1 | **Aplicación instalable (PWA)**: `manifest.json` y *service worker* | Ícono en el celular, arranque sin conexión garantizado y actualizaciones controladas |
 | 3.2 | **Exportar el informe del PDV a PDF y CSV** directamente | Entregable al cliente sin pasar por la impresión del navegador; análisis en hojas de cálculo |
-| 3.3 | **Identificador de versión visible** (por ejemplo, «v1.0.1 · bd2757e») en el pie de página | Saber qué versión usa cada técnico al reportar un problema |
+| 3.3 | **Identificador de versión visible** en el pie de página: revisar que muestre `dbd56c0` | Saber qué versión usa cada técnico al reportar un problema |
 | 3.4 | **Recordatorio de respaldo** cuando haya más de N visitas sin exportar | Reduce el riesgo de pérdida de datos |
 | 3.5 | **Datos del instrumento** (modelo, número de serie, fecha de calibración) en cada levantamiento | Trazabilidad de las mediciones ante el cliente |
 | 3.6 | **Límite de almacenamiento**: avisar al acercarse a la cuota del navegador (unos 5 MB) | `localStorage` tiene capacidad limitada si se acumulan muchas visitas |
