@@ -41,9 +41,9 @@ with sync_playwright() as p:
     # exportar / importar
     with pg.expect_download() as dl: pg.click('#surveyExport')
     path = dl.value.path(); x = json.load(open(path))
-    ok('Exportar JSON', x['Pdv'] == 'PDV-777' and len(x['items']) == 3 and x['schemaVersion'] == 1)
+    ok('Exportar JSON', x['Pdv'] == 'PDV-777' and len(x['items']) == 3 and x['schemaVersion'] in (1, 2))
     pg2 = ctx.new_page(); pg2.on('dialog', lambda d: d.accept()); pg2.goto(URL)
-    pg2.evaluate("localStorage.removeItem('hvac08_surveys_v1')"); pg2.reload()
+    pg2.evaluate("localStorage.removeItem('hvac08_surveys_v1');localStorage.removeItem('hvac08_surveys_v2')"); pg2.reload()
     pg2.set_input_files('#surveyImport', path); pg2.wait_for_timeout(300)
     ok('Importar JSON como borrador', pg2.locator('#surveyItems > div').count() == 3, pg2.inner_text('#surveyStatus'))
     # XSS en levantamiento importado
