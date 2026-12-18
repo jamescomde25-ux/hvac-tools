@@ -1,0 +1,25 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync('index.html','utf8');const part=src.slice(src.indexOf('// Diagnóstico modular (module 100)'),src.indexOf('// Editor accesible'));
+const pre= `const surveyObj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);const surveyNumeric=x=>typeof x==='string'&&x.length<=64&&(x===''||/^-?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/.test(x)&&Number.isFinite(Number(x)));const THOUSANDS=/^\\d{1,3}(?:\\.\\d{3})+$/;const f=(x,d)=>x.toFixed(d);`;
+const ctx=vm.createContext({assert,console});const checks=`
+let n=0;const ck=(name,fn)=>{try{fn();n++;console.log('PASS',name)}catch(e){console.error('FAIL',name,e);throw e}};const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6);
+let x=mdBlank();ck('empty schema',()=>assert.ok(mdValid(x)));x.extraccion.push(mdSystem());x.inyeccion.push(mdSystem());let e=x.extraccion[0],i=x.inyeccion[0];e.campanas.push(mdHood());let h=e.campanas[0];h.bocas.push(mdFace(),mdFace());Object.assign(h.bocas[0],{a:'37',b:'76',lecturas:['1000','1100']});Object.assign(h.bocas[1],{a:'27',b:'27',lecturas:['1000']});e.fuente='bocas';i.rejillas.push(mdFace(true));Object.assign(i.rejillas[0],{tipo:'4vias',a:'50',b:'50',ak:'0.8',vias:[['400'],['500'],['600'],['500']]});i.fuente='rejillas';
+ck('complex schema',()=>assert.ok(mdValid(x)));
+ck('boca example 37x76 1050 + 27x27 1000',()=>near(mdSystemFlow(e,'extraccion').q,(37*76*1050+27*27*1000)/929.0304));
+ck('four-way grille one area, mean all',()=>near(mdSystemFlow(i,'inyeccion').q,50*50/929.0304*.8*500));
+ck('balanced difference and ratio',()=>{let b=mdBalance(x);near(b.diferencia,b.I-b.E);near(b.ratio,b.I/b.E*100)});
+ck('no double count parallel planes',()=>{Object.assign(e.medicion,{a:'50',b:'50',lecturas:['2000']});near(mdSystemFlow(e,'extraccion').q,(37*76*1050+27*27*1000)/929.0304)});
+ck('gross estimate excluded',()=>{i.rejillas[0].ak='';assert.ok(mdSystemFlow(i,'inyeccion').estimated);assert.equal(mdBalance(x),null);i.rejillas[0].ak='0.8'});
+ck('direct effective area separate',()=>{let g=i.rejillas[0];g.ak='';g.areaEfectiva='2000';near(mdSystemFlow(i,'inyeccion').q,2000/929.0304*500);g.ak='0.8';assert.equal(mdSystemFlow(i,'inyeccion').q,null);g.areaEfectiva=''});
+ck('invalid Ak',()=>{let g=i.rejillas[0];g.ak='1.1';assert.equal(mdSystemFlow(i,'inyeccion').q,null);g.ak='0.8'});
+ck('empty way prevents partial calc',()=>{let g=i.rejillas[0];g.vias[2]=[''];assert.equal(mdSystemFlow(i,'inyeccion').q,null);g.vias[2]=['600']});
+ck('missing hood prevents partial selected source',()=>{e.campanas.push(mdHood());assert.equal(mdSystemFlow(e,'extraccion').q,null);e.campanas.pop()});
+ck('negative reading rejected',()=>{h.bocas[0].lecturas=['-10'];assert.equal(mdSystemFlow(e,'extraccion').q,null);h.bocas[0].lecturas=['1050']});
+ck('circular diameter',()=>near(mdArea({forma:'c',d:'30'}),Math.PI*225/929.0304));
+ck('decimal syntax aligned',()=>{assert.equal(mdNum('.5'),.5);assert.equal(mdNum('1e3'),1000);assert.equal(mdNum('1.234'),null)});
+ck('multiple systems unique names required',()=>{x.extraccion.push(mdSystem());assert.equal(mdBalance(x),null);x.extraccion.pop()});
+ck('electrical per equipment phase conditional',()=>{Object.assign(e.electrico,{fases:'3',v1:'220',v2:'218',v3:'222',a1:'10',a2:'9',a3:'11',fp:'0.85'});assert.match(mdElectrical(e),/3239 W/);e.electrico.fases='1';assert.match(mdElectrical(e),/1870 W/);assert.doesNotMatch(mdElectrical(e),/Desbalance/)});
+ck('temperature independent and escaped report text contract',()=>{x.zonas.push({nombre:'<img src=x>',temp:'35',hr:'50',hora:'12:00',notas:''});assert.ok(mdValid(x));assert.match(mdReport(x),/TEMPERATURAS POR ZONA/);assert.match(mdReport(x),/<img src=x>/)});
+ck('strict foreign property and bounds',()=>{let clone=mdCopy(x);clone.extra='x';assert.equal(mdValid(clone),false);clone=mdCopy(x);clone.zonas[0].nombre='a'.repeat(2001);assert.equal(mdValid(clone),false)});
+ck('serializable round trip',()=>assert.ok(mdValid(mdCopy(x))));console.log(n+' core tests passed');`;
+vm.runInContext(pre+'\n'+part+'\n'+checks,ctx);
