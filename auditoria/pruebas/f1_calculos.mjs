@@ -1,0 +1,17 @@
+const C=await import(process.argv[2]?'file://'+process.argv[2]:'./calculos.mjs');
+const out={};const r=(k,v)=>out[k]=v;
+r('num_coma',C.number('12,5'));r('num_miles',C.number('1.234'));r('num_vacio',C.number(''));r('num_punto_inicial',C.number('.5'));r('num_exp',C.number('1e3'));r('num_neg',C.number('-3'));
+r('mean_ok',C.mean([400,500,600]));r('mean_vacio',C.mean([]));r('mean_hueco',C.mean([400,'']));r('mean_neg',C.mean([400,-1]));r('mean_cero',C.mean([0,0]));
+r('area_rect',C.areaFt2('r',50,40));r('area_circ',C.areaFt2('c',30));r('area_rect_sin_h',C.areaFt2('r',50));r('area_cero',C.areaFt2('r',0,40));r('area_forma_mala',C.areaFt2('x',50,40));
+const a=C.areaFt2('r',50,40);
+r('flow_ok',C.flow({area:a,ak:0.8,readings:[400,500,600]}));r('flow_sin_ak',C.flow({area:a,readings:[500]}));r('flow_ak_gt1',C.flow({area:a,ak:1.2,readings:[500]}));r('flow_v0',C.flow({area:a,ak:1,readings:[0]}));
+const f1={area:C.areaFt2('r',30,30),ak:0.7,readings:[300,320]},f2={area:C.areaFt2('r',60,30),ak:0.7,readings:[500,520,510]};
+r('caras_desiguales',C.sumFaces([f1,f2]));r('caras_una_mala',C.sumFaces([f1,{area:null,ak:1,readings:[1]}]));r('caras_vacio',C.sumFaces([]));
+r('bal_ok',C.balance([{id:'E1',fuenteCaudal:'ducto',caudales:{ducto:3000,terminales:3400}},{id:'E2',fuenteCaudal:'terminales',caudales:{terminales:1000}}],[{id:'I1',fuenteCaudal:'equipo',caudales:{equipo:3200}}]));
+r('bal_dup',C.balance([{id:'E1',fuenteCaudal:'ducto',caudales:{ducto:3000}},{id:'E1',fuenteCaudal:'ducto',caudales:{ducto:3000}}],[{id:'I1',fuenteCaudal:'equipo',caudales:{equipo:3200}}]));
+r('bal_fuente_vacia',C.balance([{id:'E1',fuenteCaudal:'ducto',caudales:{terminales:3000}}],[{id:'I1',fuenteCaudal:'equipo',caudales:{equipo:3200}}]));
+r('bal_ext0',C.balance([{id:'E1',fuenteCaudal:'ducto',caudales:{ducto:0}}],[{id:'I1',fuenteCaudal:'equipo',caudales:{equipo:3200}}]));
+r('bal_sin_iny',C.balance([{id:'E1',fuenteCaudal:'ducto',caudales:{ducto:3000}}],[]));
+r('unb_0',C.unbalance([220,220,220]));r('unb_1',C.unbalance([220,220,226.6]));r('unb_5',C.unbalance([460,460,483]));r('unb_hueco',C.unbalance([220,'',220]));
+r('el_tri',C.electrical({phase:3,volts:[220,218,222],amps:[10,11,9],pf:0.85}));r('el_mono',C.electrical({phase:1,volts:[120],amps:[8],pf:0.9}));r('el_sin_fp',C.electrical({phase:3,volts:[220,220,220],amps:[10,10,10]}));r('el_fp_gt1',C.electrical({phase:1,volts:[120],amps:[8],pf:1.2}));r('el_tri_2v',C.electrical({phase:3,volts:[220,220],amps:[10,10,10],pf:0.9}));r('el_corriente0',C.electrical({phase:3,volts:[220,220,220],amps:[0,0,0],pf:0.9}));
+console.log(JSON.stringify(out,null,1));

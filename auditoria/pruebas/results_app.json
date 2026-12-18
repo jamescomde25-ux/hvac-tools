@@ -1,0 +1,169 @@
+{
+ "history_is_fn": true,
+ "diag_rendered": 19,
+ "importer_present": true,
+ "m1_rect": {
+  "a": 2.5833385000103335,
+  "ok": true,
+  "avg": 500,
+  "q": 1291.6692500051668
+ },
+ "m1_circ": {
+  "a": 0.7608559925032631,
+  "ok": true,
+  "avg": 800,
+  "q": 608.6847940026105
+ },
+ "m1_9pt": {
+  "a": 5.381955208354861,
+  "ok": true,
+  "avg": 451.1111111111111,
+  "q": 2427.859793991193
+ },
+ "m1_neg": {
+  "a": 2.5833385000103335,
+  "ok": false,
+  "avg": 250,
+  "q": 645.8346250025834
+ },
+ "m1_points_c9": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   -0.74536
+  ],
+  [
+   0.5270491104252051,
+   -0.5270491104252051
+  ]
+ ],
+ "m1_points_c4": [
+  [
+   0.4999952049770078,
+   0.49999520497700767
+  ]
+ ],
+ "m6": {
+  "A": 0.07068583470577035,
+  "D": 0.3,
+  "V": 6.676690626410233,
+  "Re": 132796.05665788308,
+  "friction": 0.019731838099025272,
+  "pv": 26.746918632476557,
+  "linear": 17.592195603460997,
+  "local": 40.12037794871483,
+  "fixed": 0,
+  "total": 57.712573552175826
+ },
+ "m6_rect": {
+  "A": 0.24,
+  "D": 0.48,
+  "V": 5.899343125,
+  "Re": 140802.00165745858,
+  "friction": 0.017920879840515824,
+  "pv": 15.661012187918145,
+  "linear": 14.61766237502786,
+  "local": 25.05761950066903,
+  "fixed": 100,
+  "total": 139.6752818756969
+ },
+ "m6_lam": {
+  "Re": 132.79605665788307
+ },
+ "m7": {
+  "r": 1.2,
+  "q": 2400,
+  "p": 360,
+  "kw": 2.5919999999999996
+ },
+ "m8": {
+  "volume": 240,
+  "ach": 7.079211648,
+  "required": 1412.5866688595436
+ },
+ "m9": {
+  "parts": [
+   [
+    "Personas",
+    3750,
+    2750
+   ],
+   [
+    "Iluminación",
+    2000,
+    0
+   ],
+   [
+    "Equipos eléctricos",
+    2500,
+    0
+   ],
+   [
+    "Cocina",
+    3000,
+    1000
+   ],
+   [
+    "Muros y cubierta",
+    4600,
+    0
+   ],
+   [
+    "Solar y otras",
+    1500,
+    0
+   ],
+   [
+    "Aire exterior",
+    4557.87969312,
+    7082.043434699999
+   ]
+  ],
+  "sensible": 21907.87969312,
+  "latent": 10832.0434347,
+  "total": 36013.915440602
+ },
+ "m10": {
+  "dailyA": 24,
+  "dailyB": 18,
+  "monthlyA": 720,
+  "monthlyB": 540,
+  "annualA": 8640,
+  "annualB": 6480,
+  "saving": 2160,
+  "costSaving": 1728000,
+  "percent": 25,
+  "cop": 4.689137122931379,
+  "eer": 16,
+  "payback": 0.5787037037037037
+ },
+ "ui_m2": "Área | 0,97 ft² | Velocidad media | 1.032,26 FPM | Velocidad media | 5,24 m/s",
+ "ui_m3_r": "Área requerida | 1.858,06 cm² | Ancho | 60,96 cm | Alto | 30,48 cm",
+ "ui_m3_c": "Área requerida | 1.858,06 cm² | Diámetro | 48,64 cm",
+ "ui_m4": "Balance neto | -100,00 CFM | Inyección / extracción | 90,00 % | Déficit de inyección",
+ "ui_m4_eq": "Balance neto | -0,10 CFM | Inyección / extracción | 99,99 % | Déficit de inyección",
+ "ui_m5": "Velocidad del ventilador | 875,00 RPM | Polea motriz requerida (conducida fija) | 11,43 cm | Polea conducida requerida (motriz fija) | 17,50 cm",
+ "ui_m6": "Velocidad | 1.314,31 FPM | Diámetro hidráulico | 30,00 cm | Reynolds | 132.796,06 | Factor Darcy | 0,0197 | Presión dinámica | 26,75 Pa | Pérdida lineal | 17,59 Pa | Pérdida localizada | 40,12 Pa | Filtros, rejillas y otras | 0,00 Pa | Pérdida total del tramo | 57,71 Pa | Equivalente | 5,89 mmca | Equivalente | 0,23 in c.a. | Azul: fricción · Ámbar: accesorios · Violeta: pérdidas conocidas",
+ "ui_m7": "Caudal · actual 2.000,00 CFM | 2.400,00 CFM | Variación: 20,00 % | Presión · actual 250,00 Pa | 360,00 Pa | Variación: 44,00 % | Potencia al eje · actual 1,50 kW | 2,59 kW | Variación: 72,80 % | Gris: actual · Azul: proyectado (escala individual) | Caudal: 4.077,63 m³/h | Presión: 1,445 in c.a. | Potencia al eje: 3,48 HP | ⚠ Límites mecánicos o de potencia sin verificar.",
+ "ui_m8": "Volumen interior | 240,00 m³ | Caudal exterior | 1.699,01 m³/h | Renovaciones actuales | 7,08 ACH | Tiempo nominal de renovación | 8,48 min | Caudal requerido | 1.412,59 CFM | Caudal requerido | 2.400,00 m³/h | Caudal adicional requerido | 412,59 CFM | Cumplimiento de objetivo ingresado | 70,79 %",
+ "ui_m9_default": "Carga sensible sin margen | 0,00 kW | Carga latente sin margen | 0,00 kW | Capacidad total con margen | 0,00 kW térmicos | Capacidad total | 0,00 BTU/h | Capacidad total | 0,00 TR | Distribución sin margen | Personas: 0,00 kW | Iluminación: 0,00 kW | Equipos eléctricos: 0,00 kW | Cocina: 0,00 kW | Muros y cubierta: 0,00 kW | Solar y otras: 0,00 kW | Aire exterior: 0,00 kW | Valores iniciales por persona ilustrativos; verificar actividad y condiciones reales.",
+ "ui_m10_inv0": "Indicador\tActual\tPropuesto | kWh/día\t24,00\t18,00 | kWh/mes\t720,00\t540,00 | kWh/año\t8.640,00\t6.480,00 | COP/mes\t576.000\t432.000 | COP/año\t6.912.000\t5.184.000 | Comparativo anual | Actual: 8.640,0 kWh | Propuesto: 6.480,0 kWh | Ahorro energético anual (negativo = incremento) | 2.160,00 kWh | Ahorro económico anual | 1.728.000,00 COP | Variación de ahorro | 25,00 % | Retorno simple | No aplica | COP frigorífico propuesto | 4,69 W/W | EER propuesto | 16,00 BTU/Wh",
+ "ui_m10_neg": "Indicador\tActual\tPropuesto | kWh/día\t24,00\t36,00 | kWh/mes\t720,00\t1.080,00 | kWh/año\t8.640,00\t12.960,00 | COP/mes\t576.000\t864.000 | COP/año\t6.912.000\t10.368.000 | Comparativo anual | Actual: 8.640,0 kWh | Propuesto: 12.960,0 kWh | Ahorro energético anual (negativo = incremento) | -4.320,00 kWh | Ahorro económico anual | -3.456.000,00 COP | Variación de ahorro | -50,00 % | Retorno simple | No aplica | COP frigorífico propuesto | 2,34 W/W | EER propuesto | 8,00 BTU/Wh",
+ "val_m2_zero_dim": "Ingrese los datos válidos para calcular.",
+ "val_m7_huge": "Valores fuera del rango de cálculo.",
+ "comma_value_accepted": "\"\"",
+ "ui_total": "CAUDAL TOTAL · 2/2 salidas | 1.900,4 CFM | 3.228,7 m³/h",
+ "ui_summary": "Salida FPM CFM m³/h % | 1 500,0 1.291,7 2.194,6 68,0 | 2 800,0 608,7 1.034,2 32,0",
+ "transfer_state7_q": "1900.3540440077772",
+ "transfer_ui": "Volumen interior | 240,00 m³ | Caudal exterior | 3.228,72 m³/h | Renovaciones actuales | 13,45 ACH | Tiempo nominal de renovación | 4,46 min | Caudal requerido | 1.412,59 CFM | Caudal requerido | 2.400,00 m³/h | Caudal adicional requerido | 0,00 CFM | Cumplimiento de objetivo ingresado | 134,53 %",
+ "xss_passes_validRecord": true,
+ "xss_img_injected": true,
+ "xss_executed": true,
+ "state_keys_after_open": [],
+ "m6_after_open_rho": "",
+ "page_errors": []
+}
+MOBILE_SCROLLWIDTH 375
