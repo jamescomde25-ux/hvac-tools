@@ -1,19 +1,17 @@
 # Recomendaciones de mejora — HVAC Tools (Claude, auditor)
 
-**Base:** versión entregada `dbd56c0` (`release/1.0-candidate`), idéntica a la que está en producción (`main` `c3e4174`).
-**Fecha de entrega:** 17 de diciembre de 2026, 6:15 (Bogotá).
+**Base:** versión aprobada `b012b82` (diagnóstico modular); producción `c3e4174`.
+**Fecha de entrega:** 18 de diciembre de 2026.
 
 ## 0. Estado de la entrega
 | Concepto | Estado |
 |---|---|
-| Versión entregada | `release/1.0-candidate` **`dbd56c0`**, archivo `HVAC_Tools_v1.0_final.html` |
-| sha256 | `04cee530aff53fff0ad9862fd6e76b2408539e68a3677dc2647a781dca39638f` |
-| Producción (`main`) | `c3e4174` (17 dic 01:47): su `index.html` es **idéntico byte a byte** a `dbd56c0` (comprobado con `cmp`) y usa las claves `hvac08`, `hvac08_rechazados` y `hvac08_surveys_v1` |
-| Pruebas (sobre el archivo congelado) | funcional 61/61 · aceptación 18/18 · encuestas 18/18 · diag_zonas 22/22 · informes_pdv 13/13 · v11_mejoras 23/23 · h10_usabilidad 16/16 · h12_esquema 14/14 (migración desde RC2) · h15_decimales 16/16 · jsdom sin errores (44 entradas de diagnóstico) · `run.py` sin diferencias numéricas y ancho móvil de 375 px. **Total: 201/201** |
-| Hallazgos H-01 a H-15 | Cerrados o diferidos con justificación (ver `AUDITORIA_CLAUDE.md`) |
-| C-1 / C-2 (poleas) | **Aplicados por ChatGPT** en `089baa1`/`dbd56c0`: polea mínima configurable (7 cm por defecto), combinaciones filtradas, aviso de diámetro insuficiente y advertencia de potencia por afinidad |
-| Cambios durante la noche | `089baa1` y `dbd56c0` (C-1/C-2) en la candidata; publicación en `main` a la 01:47 |
-| Pendiente (James) | 1) Confirmar en el PR la autorización de las publicaciones en `main` (1.0, 1.0.1 y `c3e4174`): no quedó registrada. 2) Prueba de campo. 3) Validación por un ingeniero con matrícula. |
+| Versión aprobada (18-dic-2026) | `feature/diagnostico-modular-chatgpt` **`b012b82`** (blob `a9a79c52`), base `e73c899` |
+| sha256 | `62c7c5019872104233bc19c6579e6ceb3db9549c30f689dfece2ab33c6b65222` |
+| Contenido | M03 con relación ancho/alto y ducto existente · migración de levantamientos v1→v2 con respaldo e incorporación · diagnóstico modular (`module 100`): sistemas de extracción e inyección, campanas (filtros/bocas/salidas), rejillas fijas/regulables/4 vías, tramos de ducto, equipo y placa, transmisión, electricidad mono/trifásica con NEMA MG 1, zonas, balance de una sola fuente por sistema, conclusiones, borrador e informe/PDF |
+| Pruebas | funcional 61 · aceptación 18 · encuestas 18 · diag_zonas 22 · informes_pdv 13 · v11 23 · h10 16 · h15 16 · h12 14 · F0 migración 21 · F0 divergencia 20 · M03 34 · auditoría modular independiente 15 · core de ChatGPT 19 · prueba de navegador de ChatGPT PASS · jsdom sin errores · `run.py` sin diferencias. **Total: 310/310** |
+| Producción (`main`) | `c3e4174` (1.0.2 = `dbd56c0`). **No incluye** M03 nuevo ni el diagnóstico modular |
+| Pendiente (James) | 1) Autorizar por escrito en el PR la integración en `release/1.0-candidate` y la publicación en `main`. 2) Al publicar, actualizar todos los celulares el mismo día (la 1.0.1/1.0.2 no abre JSON v2). 3) Prueba de campo. 4) Validación por un ingeniero con matrícula. 5) Catálogo de equipos con fuente (hoy no hay identificación por dimensiones). |
 
 ## 1. Antes de usar en campo (prioridad inmediata)
 | # | Recomendación | Por qué | Responsable |

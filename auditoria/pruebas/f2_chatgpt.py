@@ -28,8 +28,8 @@ with sync_playwright() as p:
     # B. extraction only (no mechanical makeup air)
     rep = pg.evaluate('mdReport(mdData)')
     bal = rep.split('BALANCE MECÁNICO')[1] if 'BALANCE MECÁNICO' in rep else ''
-    check('B solo extracción (sin inyección mecánica): el balance informa la extracción y reposición 0 %',
-          'Extracción' in bal and 'No verificado' not in bal, bal.strip()[:200])
+    check('B solo extracción: el balance muestra el total de extracción e indica inyección no registrada (sin inferir 0 %)',
+          re.search(r'Extracción: [\d.,]+ CFM', bal) is not None and 'no registrada' in bal, bal.strip()[:300])
     # C. duplicate names -> reason stated
     pg.evaluate("mdData.extraccion.push(mdCopy(mdData.extraccion[0]));mdData.inyeccion.push(mdSystem('in'));let i=mdData.inyeccion[0];i.nombre='I1';i.fuente='ducto';Object.assign(i.medicion,{a:'50',b:'50',lecturas:['300']});mdRender()")
     rep = pg.evaluate('mdReport(mdData)')
