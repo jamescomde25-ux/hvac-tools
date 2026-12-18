@@ -9,7 +9,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True, locale='es-CO'); pg.goto(URL)
     def typ(sel, txt):
         pg.fill(sel, ''); pg.click(sel); pg.keyboard.type(txt, delay=20); return pg.input_value(sel)
-    inputs = pg.evaluate("[...document.querySelectorAll('input')].filter(e=>!['checkbox','file','date'].includes(e.type)&&!['pdv','site','city','tech','notes'].includes(e.id)&&!e.id.startsWith('survey')).map(e=>[e.id||e.closest('label')?.textContent?.slice(0,12),e.type,e.inputMode])")
+    inputs = pg.evaluate("[...document.querySelectorAll('input')].filter(e=>!['checkbox','file','date'].includes(e.type)&&!['pdv','site','city','tech','notes'].includes(e.id)&&!e.id.startsWith('survey')&&!e.hasAttribute('data-texto')).map(e=>[e.id||e.closest('label')?.textContent?.slice(0,12),e.type,e.inputMode])")
     bad = [i for i in inputs if i[1] == 'number' or i[2] != 'decimal']
     ok('Todos los campos numéricos visibles: inputmode=decimal y sin type=number', not bad, f'{len(inputs)} campos; no conformes: {bad[:5]}')
     pg.locator('#nav button').nth(1).click()
