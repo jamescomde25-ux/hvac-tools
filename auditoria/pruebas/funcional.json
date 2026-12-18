@@ -189,7 +189,7 @@
   "area": "M10 Energía",
   "caso": "kWh/año, ahorro, COP, EER y retorno",
   "ok": true,
-  "detalle": "| Variación de ahorro | 25,00 % | Indicadores técnicos de aire acondicionado | COP: eficiencia frigorífica (no moneda) | 4,69 W/W | EER propuesto | 16,00 BTU/Wh"
+  "detalle": "y potencia eléctrica corresponden a condiciones de operación comparables. |  | COP: eficiencia frigorífica (no moneda) | 4,69 W/W | EER propuesto | 16,00 BTU/Wh"
  },
  {
   "area": "M10 Energía",
@@ -363,6 +363,6 @@
   "area": "Móvil",
   "caso": "[H-14 abierto] calculadoras a menos de 2 pantallas del inicio",
   "ok": true,
-  "detalle": "menú a 209 px"
+  "detalle": "menú a 257 px"
  }
 ]

@@ -6,12 +6,11 @@
 ## 0. Estado de la entrega
 | Concepto | Estado |
 |---|---|
-| Versión aprobada (18-dic-2026) | `feature/diagnostico-modular-chatgpt` **`b012b82`** (blob `a9a79c52`), base `e73c899` |
-| sha256 | `62c7c5019872104233bc19c6579e6ceb3db9549c30f689dfece2ab33c6b65222` |
-| Contenido | M03 con relación ancho/alto y ducto existente · migración de levantamientos v1→v2 con respaldo e incorporación · diagnóstico modular (`module 100`): sistemas de extracción e inyección, campanas (filtros/bocas/salidas), rejillas fijas/regulables/4 vías, tramos de ducto, equipo y placa, transmisión, electricidad mono/trifásica con NEMA MG 1, zonas, balance de una sola fuente por sistema, conclusiones, borrador e informe/PDF |
-| Pruebas | funcional 61 · aceptación 18 · encuestas 18 · diag_zonas 22 · informes_pdv 13 · v11 23 · h10 16 · h15 16 · h12 14 · F0 migración 21 · F0 divergencia 20 · M03 34 · auditoría modular independiente 15 · core de ChatGPT 19 · prueba de navegador de ChatGPT PASS · jsdom sin errores · `run.py` sin diferencias. **Total: 310/310** |
-| Producción (`main`) | `c3e4174` (1.0.2 = `dbd56c0`). **No incluye** M03 nuevo ni el diagnóstico modular |
-| Pendiente (James) | 1) Autorizar por escrito en el PR la integración en `release/1.0-candidate` y la publicación en `main`. 2) Al publicar, actualizar todos los celulares el mismo día (la 1.0.1/1.0.2 no abre JSON v2). 3) Prueba de campo. 4) Validación por un ingeniero con matrícula. 5) Catálogo de equipos con fuente (hoy no hay identificación por dimensiones). |
+| En producción (18-dic-2026, 12:53) | `main` **`aaafc60`** = `feature/diseno-integral` `ae58c11` (blob `2038e002`), verificado con `cmp` |
+| Contenido | 13 calculadoras (M03 con relación y ducto existente; M06 con origen del caudal; M10 con COP/EER solo para frío/AA; **M13 predimensionamiento integrado**), diagnóstico modular (`module 100`), levantamientos v2 con respaldo e incorporación |
+| Pruebas | Regresión 310/310 · M13 independiente 27/27 · core de ChatGPT 25/25 · navegador PASS · actualización real 1.0.2 → `889d0ce` → `aaafc60` sin pérdida de datos |
+| Autorización | James, condicionada a la aprobación de Claude (PR #1, 7848809144); aprobación en 7848825585 |
+| Pendiente | 1) Prueba de campo con `PRUEBA_DE_CAMPO_v1.0.md` (T1–T13). 2) Revisión por un ingeniero con matrícula. 3) Catálogo de equipos con fuente. 4) Proceso: proteger `main`, etiquetar versiones y sincronizar `release/1.0-candidate`. |
 
 ## 1. Antes de usar en campo (prioridad inmediata)
 | # | Recomendación | Por qué | Responsable |
