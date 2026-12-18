@@ -41,7 +41,7 @@
 
 ## 3. Capacidad eléctrica: criterios (sin dimensionar el breaker por estimación)
 
-**Marco en Colombia:** RETIE (Resolución 40117 de 2024, que derogó la 90708 de 2013, con modificaciones posteriores de 2025 y 2026) y NTC 2050, de origen NFPA 70/NEC. La app solo debe dar **advertencias preliminares**. La conformidad la valida un profesional competente según el RETIE.
+**Marco en Colombia:** RETIE vigente: **Resolución 40284 del 23-jun-2026**, que compila y modifica la 40117 de 2024 (esta derogó la 90708 de 2013) y NTC 2050, de origen NFPA 70/NEC. La app solo debe dar **advertencias preliminares**. La conformidad la valida un profesional competente según el RETIE.
 
 | Verificación | Regla | Fuente |
 |---|---|---|
