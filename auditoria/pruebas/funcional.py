@@ -68,7 +68,8 @@ with sync_playwright() as p:
         for d in pg.locator('#other details').all(): d.evaluate('e=>e.open=true')
         if shape: pg.select_option('#m_shape', shape)
         for k, v in vals.items():
-            pg.fill(f'#m_{k}', v)
+            el = pg.locator(f'#m_{k}')
+            el.select_option(v) if el.evaluate('e=>e.tagName') == 'SELECT' else el.fill(v)
         return pg.locator('#mresult').inner_text()
 
     # ---------- M01 Caudal ----------
@@ -159,7 +160,10 @@ with sync_playwright() as p:
     ok('M09 Carga térmica', '+4 servicio y +3 cocina', near(grab(t, 'Capacidad total con margen'), T3 / 1000, ab=0.006), f'ref {T3/1000:.2f} kW')
     pg.fill('#m_staff', '2.5'); ok('M09 Carga térmica', 'personal no entero rechazado', 'enteras' in pg.locator('#mresult').inner_text())
 
-    t = module(9, {'pa': '2', 'na': '1', 'ha': '12', 'fa': '100', 'pb': '1.5', 'nb': '1', 'hb': '12', 'fb': '100', 'days': '30', 'months': '12',
+    # Desde 18-dic la capacidad frigorífica solo aplica a equipos de frío/AA (kind '1'), si el selector existe.
+    pg.locator('#nav button').nth(9).click()
+    kind = {'kind': '1'} if pg.evaluate("$('m_kind')&&$('m_kind').tagName==='SELECT'") else {}
+    t = module(9, {**kind, 'pa': '2', 'na': '1', 'ha': '12', 'fa': '100', 'pb': '1.5', 'nb': '1', 'hb': '12', 'fb': '100', 'days': '30', 'months': '12',
                    'rate': '800', 'investment': '1000000', 'cool': '24000'})
     for d in pg.locator('#mresult details').all(): d.evaluate('e=>e.open=true')
     t = pg.locator('#mresult').inner_text()
